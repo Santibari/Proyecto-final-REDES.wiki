@@ -21,4 +21,11 @@
 | ISP_ESP (Se0/3/1) ↔ ISP_NET (Se0/3/1) | `86.106.80.12/30` | `86.106.80.13` ↔ `86.106.80.14`     |
 | ISP_FL (Se0/2/0) ↔ ISP_NET (Se0/2/0)  | `86.106.80.16/30` | `86.106.80.17` ↔ `86.106.80.18`     |
 
+## Configuracion Router ISP_NET
+
+![image](https://github.com/user-attachments/assets/bdf7bc4b-5561-4c91-ad57-fd1e92a87fa5)
+
+## Prueba de ping del Internet
+
+![image](https://github.com/user-attachments/assets/2a04c928-3ec7-4bb1-973d-7c1d06911931)
 
