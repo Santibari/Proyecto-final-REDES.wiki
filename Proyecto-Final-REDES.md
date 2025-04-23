@@ -1,6 +1,6 @@
 ## Configuración de Red IPv4 con OSPFv2 Internet
 
-## 🗺️ Topología General
+## Topología General del internet
 
 ### Routers
 
@@ -11,7 +11,7 @@
 
 ---
 
-## 🔌 Conexiones e Interfaces
+## Conexiones e Interfaces
 
 | Enlace                          | Subred        | Direcciones IP asignadas           |
 |-------------------------------|---------------|------------------------------------|
