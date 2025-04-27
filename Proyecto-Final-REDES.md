@@ -4,7 +4,7 @@
 
 ### Routers
 
-- `ISP_NET` (anteriormente llamado ISP)
+- `ISP_NET` 
 - `ISP_BOG`
 - `ISP_FL`
 - `ISP_ESP`
