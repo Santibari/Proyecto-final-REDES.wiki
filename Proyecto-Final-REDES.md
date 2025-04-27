@@ -11,7 +11,7 @@
 
 ---
 
-## Conexiones e Interfaces
+## Conexiones e Interfaces De INTERNET
 
 | Enlace                                  | Subred         | Direcciones IP asignadas          |
 |-----------------------------------------|----------------|-----------------------------------|
