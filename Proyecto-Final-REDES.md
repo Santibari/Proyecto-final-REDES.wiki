@@ -1,4 +1,4 @@
-## Configuración de Red IPv4 con OSPFv2 Internet
+## Configuración del SPACE INTERNET
 
 ## Topología General del internet
 
