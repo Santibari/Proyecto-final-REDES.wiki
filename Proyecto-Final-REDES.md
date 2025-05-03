@@ -46,6 +46,8 @@
 
 ### Tabla de Direccionamiento IPv4
 
+# Tabla de Direccionamiento IPv4 para Topología Corregida
+
 | Enlace (Conexión)      | Subred (IPv4)       | Direcciones IP Asignadas (IPv4)                                        |
 |------------------------|---------------------|-------------------------------------------------------------------------|
 | **R1_BOG ↔ ISP_BOG**   | IPv4: 86.106.80.0/24| R1_BOG Se0/0/0: 86.106.80.1, ISP_BOG Se0/0/0: 86.106.80.2               |
