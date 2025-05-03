@@ -44,17 +44,18 @@
 
 - **GRE**: Utilizado entre **R1_BOG** y **R2_ESP** para permitir la interoperabilidad entre redes IPv4 e IPv6 mediante túneles.
 
-## Conexiones e Interfaces De INTERNET
+### Tabla de Direccionamiento IPv4
 
-| Enlace                                  | Subred         | Direcciones IP asignadas          |
-|-----------------------------------------|----------------|-----------------------------------|
-| R1_BOG (Se0/0/0) ↔ ISP_BOG (Se0/0/0)     | 86.106.80.0/30 | 86.106.80.1 ↔ 86.106.80.2         |
-| ISP_BOG (Se0/3/0) ↔ ISP_NET (Se0/3/0)     | 86.106.80.4/30 | 86.106.80.5 ↔ 86.106.80.6         |
-| ISP_BOG (Se0/3/1) ↔ ISP_FL (Se0/3/1)      | 86.106.80.8/30 | 86.106.80.9 ↔ 86.106.80.10        |
-| ISP_NET (Se0/0/1) ↔ ISP_FL (Se0/0/1)      | 86.106.80.12/30| 86.106.80.13 ↔ 86.106.80.14       |
-| ISP_NET (Se0/3/1) ↔ ISP_ESP (Se0/3/1)     | 86.106.80.16/30| 86.106.80.17 ↔ 86.106.80.18       |
-| ISP_FL (Se0/3/0) ↔ ISP_ESP (Se0/3/0)      | 86.106.80.20/30| 86.106.80.21 ↔ 86.106.80.22       |
-| ISP_ESP (Se0/0/0) ↔ R2_ESP (Se0/0/0)      | 86.106.80.24/30| 86.106.80.25 ↔ 86.106.80.26       |
+| Enlace (Conexión)      | Subred (IPv4)       | Direcciones IP Asignadas (IPv4)                                        |
+|------------------------|---------------------|-------------------------------------------------------------------------|
+| **R1_BOG ↔ ISP_BOG**   | IPv4: 86.106.80.0/24| R1_BOG Se0/0/0: 86.106.80.1, ISP_BOG Se0/0/0: 86.106.80.2               |
+| **ISP_BOG ↔ ISP_NET**  | IPv4: 86.106.80.0/24| ISP_BOG Se0/3/0: 86.106.80.3, ISP_NET Se0/3/0: 86.106.80.4              |
+| **ISP_BOG ↔ ISP_FL**   | IPv4: 86.106.80.0/24| ISP_BOG Se0/3/1: 86.106.80.5, ISP_FL Se0/3/1: 86.106.80.6               |
+| **ISP_NET ↔ ISP_FL**   | IPv4: 86.106.80.0/24| ISP_NET Se0/0/1: 86.106.80.7, ISP_FL Se0/0/1: 86.106.80.8               |
+| **ISP_NET ↔ ISP_ESP**  | IPv4: 86.106.80.0/24| ISP_NET Se0/3/1: 86.106.80.9, ISP_ESP Se0/3/1: 86.106.80.10             |
+| **ISP_FL ↔ ISP_ESP**   | IPv4: 86.106.80.0/24| ISP_FL Se0/3/0: 86.106.80.11, ISP_ESP Se0/3/0: 86.106.80.12             |
+| **ISP_ESP ↔ R2_ESP**   | IPv4: 86.106.80.0/24| ISP_ESP Se0/0/0: 86.106.80.13, R2_ESP Se0/0/0: 86.106.80.14             |
+
 
 ## Configuraciones
 
