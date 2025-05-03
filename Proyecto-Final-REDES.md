@@ -2,12 +2,17 @@
 
 ## Topología General del internet
 
-### Routers
+### Routers De la red
 
 - `ISP_NET` 
 - `ISP_BOG`
 - `ISP_FL`
 - `ISP_ESP`
+
+### Routers Frontera
+
+- `R1_BOG`
+- `R2_ESP` 
 
 ---
 
