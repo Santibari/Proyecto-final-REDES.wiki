@@ -14,7 +14,35 @@
 - `R1_BOG`
 - `R2_ESP` 
 
----
+## Protocolos Configurados
+
+| Protocolo     | Router(s)                              | Descripción                                                                 |
+|---------------|----------------------------------------|-----------------------------------------------------------------------------|
+| **EIGRP (80)** | R1_BOG, ISP_BOG, ISP_FL, R2_ESP       | Protocolo de enrutamiento para redes IPv4. Configurado en los routers frontera y los routers intermedios que usan IPv4. |
+| **OSPFv2 (0)** | ISP_NET, ISP_BOG, ISP_FL, ISP_ESP     | Protocolo de enrutamiento de link-state para redes IPv4. Configurado en los routers de los ISPs para el enrutamiento IPv4. |
+| **IPsec (VPN)** | R1_BOG, R2_ESP                       | Configuración de VPN para asegurar la comunicación entre redes IPv4 e IPv6, utilizando túneles cifrados. |
+| **GRE (Túnel)** | R1_BOG, R2_ESP                       | Protocolo de encapsulamiento para permitir la comunicación entre redes IPv4 e IPv6, creando túneles entre los routers. |
+
+## Resumen de la Configuración de Protocolos por Router
+
+| Router       | Protocolos Configurados                                 |
+|--------------|----------------------------------------------------------|
+| **R1_BOG**   | EIGRP (80), OSPFv2 (0), IPsec, GRE                       |
+| **ISP_BOG**  | EIGRP (80), OSPFv2 (0)                                   |
+| **ISP_FL**   | EIGRP (80), OSPFv2 (0)                                   |
+| **ISP_NET**  | OSPFv2 (0)                                               |
+| **ISP_ESP**  | OSPFv2 (0), IPsec, GRE                                   |
+| **R2_ESP**   | EIGRP (80), OSPFv2 (0), IPsec, GRE                       |
+
+## Detalles Adicionales sobre la Configuración
+
+- **EIGRP (80)**: Configurado en **R1_BOG**, **ISP_BOG**, **ISP_FL**, y **R2_ESP** para el enrutamiento en IPv4 dentro de la red.
+  
+- **OSPFv2 (0)**: Configurado en **ISP_NET**, **ISP_BOG**, **ISP_FL**, y **ISP_ESP** para manejar el enrutamiento en las redes de los ISPs utilizando IPv4.
+
+- **IPsec (VPN)**: Configurado en **R1_BOG** y **R2_ESP** para asegurar el tráfico entre redes IPv4 e IPv6 a través de túneles encriptados.
+
+- **GRE**: Utilizado entre **R1_BOG** y **R2_ESP** para permitir la interoperabilidad entre redes IPv4 e IPv6 mediante túneles.
 
 ## Conexiones e Interfaces De INTERNET
 
