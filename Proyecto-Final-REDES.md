@@ -62,6 +62,20 @@
 
 ## Configuraciones
 
+### R1_BOG (IPv4, IPv6, GRE, IPsec, EIGRP, OSPFv3)
+
+
+### ISP_BOG (IPv4, EIGRP, OSPFv2)
+
+
+###  ISP_NET (IPv4, OSPFv2)
+
+
+### ISP_FL (IPv4, EIGRP, OSPFv2)
+
+### ISP_ESP (IPv4, OSPFv2)
+
+### R2_ESP (IPv4, IPv6, GRE, IPsec, EIGRP, OSPFv3)
 
 ## Prueba de ping del Internet
 
