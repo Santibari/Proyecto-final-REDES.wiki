@@ -64,20 +64,51 @@
 
 ### R1_BOG (IPv4, IPv6, GRE, IPsec, EIGRP, OSPFv3)
 
+Interfaces:
+
+Enrrutamiento IVP4 (EIGRP):
+
+Enrrutamiento IPv6 (OSPF por tuner)
+
+Tunel GRE:
 
 ### ISP_BOG (IPv4, EIGRP, OSPFv2)
+
+Interfces:
+
+Enrrutamiento 
 
 
 ###  ISP_NET (IPv4, OSPFv2)
 
+Interfaces:
+
+Enrrutamiento:
 
 ### ISP_FL (IPv4, EIGRP, OSPFv2)
 
+interfaces:
+
+Enrrutamiento:
+
 ### ISP_ESP (IPv4, OSPFv2)
+
+Interfaces: 
+
+Enrrutamiento:
 
 ### R2_ESP (IPv4, IPv6, GRE, IPsec, EIGRP, OSPFv3)
 
-## Prueba de ping del Internet
+Inerfaces:
+
+Enrrutamiento IVP4 (EIGRP):
+
+Enrrutamiento IPv6 (OSPF por tuner)
+
+Tunel GRE:
+
+
+## Pruebas De Funcionamiento
 
 
 
