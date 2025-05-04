@@ -90,6 +90,7 @@ Enrrutamiento
 ![image](https://github.com/user-attachments/assets/b1b6c6ee-a5cb-4b89-bbf7-56cc9645a6f7)
 
 Pings:
+
 ![image](https://github.com/user-attachments/assets/c6490067-e673-4d15-96aa-05991d6bac8d)
 
 ###  ISP_NET (IPv4, OSPFv2)
@@ -113,6 +114,7 @@ Enrrutamiento:
 ![image](https://github.com/user-attachments/assets/1cda1c1f-fbe4-49fa-ac66-72a4bd79df38)
 
 Pings:
+
 ![image](https://github.com/user-attachments/assets/c3f2b8ec-ecdd-409c-9c2d-9d1972df5f06)
 
 ### ISP_ESP (IPv4, OSPFv2)
