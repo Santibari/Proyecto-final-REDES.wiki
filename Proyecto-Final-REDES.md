@@ -101,6 +101,7 @@ Enrrutamiento:
 ![image](https://github.com/user-attachments/assets/398d0fe5-a4db-4e16-a57c-35752b3edc47)
 
 Pings:
+
 ![image](https://github.com/user-attachments/assets/a7748529-346d-4073-911c-3ca63aafd13b)
 
 ### ISP_FL (IPv4, EIGRP, OSPFv2)
