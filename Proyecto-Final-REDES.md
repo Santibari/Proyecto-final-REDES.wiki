@@ -62,7 +62,7 @@
 | **GRE Tunnel R1_BOG ↔ R2_ESP** | 10.10.10.0/30       | R1_BOG: 10.10.10.1 / R2_ESP: 10.10.10.2                          |
 
 
-## Configuraciones
+## Configuraciones y Verificacion de funcionamiento
 
 ### R1_BOG (IPv4, IPv6, GRE, IPsec, EIGRP, OSPFv3)
 
@@ -78,31 +78,52 @@ Enrrutamiento IPv6 (OSPF por tuner)
 Tunel GRE:
 ![image](https://github.com/user-attachments/assets/2eef9715-ce2a-4a72-a4aa-956ec6d50a1d)
 
+Pings:
 
 ### ISP_BOG (IPv4, EIGRP, OSPFv2)
 
 Interfces:
+![image](https://github.com/user-attachments/assets/651ab6ec-ad84-4802-841e-2d7122ea992a)
 
 Enrrutamiento 
+![image](https://github.com/user-attachments/assets/0a0cc152-c1f6-41e4-91b4-638c84f8044e)
+![image](https://github.com/user-attachments/assets/b1b6c6ee-a5cb-4b89-bbf7-56cc9645a6f7)
 
+Pings:
+![image](https://github.com/user-attachments/assets/c6490067-e673-4d15-96aa-05991d6bac8d)
 
 ###  ISP_NET (IPv4, OSPFv2)
 
 Interfaces:
+![image](https://github.com/user-attachments/assets/5b10a88f-a146-49d0-9029-a9add52b18a9)
 
 Enrrutamiento:
+![image](https://github.com/user-attachments/assets/398d0fe5-a4db-4e16-a57c-35752b3edc47)
+
+Pings:
+![image](https://github.com/user-attachments/assets/a7748529-346d-4073-911c-3ca63aafd13b)
 
 ### ISP_FL (IPv4, EIGRP, OSPFv2)
 
 interfaces:
+![image](https://github.com/user-attachments/assets/b6aa46cd-45bd-44b4-a3fa-869252588930)
 
 Enrrutamiento:
+![image](https://github.com/user-attachments/assets/1cda1c1f-fbe4-49fa-ac66-72a4bd79df38)
+
+Pings:
+![image](https://github.com/user-attachments/assets/c3f2b8ec-ecdd-409c-9c2d-9d1972df5f06)
 
 ### ISP_ESP (IPv4, OSPFv2)
 
 Interfaces: 
+![image](https://github.com/user-attachments/assets/b1538339-2ea8-49fe-8b06-b39c29e1c590)
 
 Enrrutamiento:
+![image](https://github.com/user-attachments/assets/cda8ab74-88e9-4b96-b6fa-fdcea904b61a)
+
+Pings:
+![image](https://github.com/user-attachments/assets/d119b0ef-0a1f-4ee1-bd48-d1207bacc391)
 
 ### R2_ESP (IPv4, IPv6, GRE, IPsec, EIGRP, OSPFv3)
 
@@ -115,7 +136,12 @@ Enrrutamiento IPv6 (OSPF por tuner)
 Tunel GRE:
 
 
-## Pruebas De Funcionamiento
+## Problemas encontrados
+
+Falla el tuner GRE en el R2_BOG
+![image](https://github.com/user-attachments/assets/2138fa61-9d6a-4a62-a48d-60da449bce4d)
+
+
 
 
 
