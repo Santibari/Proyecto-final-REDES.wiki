@@ -67,12 +67,17 @@
 ### R1_BOG (IPv4, IPv6, GRE, IPsec, EIGRP, OSPFv3)
 
 Interfaces:
+![image](https://github.com/user-attachments/assets/dccc188a-8532-46d5-b9f2-9ace57f05f3a)
 
 Enrrutamiento IVP4 (EIGRP):
+![image](https://github.com/user-attachments/assets/d6a3b806-e302-4d93-827c-90999e93444a)
 
 Enrrutamiento IPv6 (OSPF por tuner)
+![image](https://github.com/user-attachments/assets/7a1f4493-7033-4af6-8e52-14678fcc85d5)
 
 Tunel GRE:
+![image](https://github.com/user-attachments/assets/2eef9715-ce2a-4a72-a4aa-956ec6d50a1d)
+
 
 ### ISP_BOG (IPv4, EIGRP, OSPFv2)
 
