@@ -46,17 +46,18 @@
 
 ### Tabla de Direccionamiento IPv4
 
-# Tabla de Direccionamiento IPv4 para Topología Corregida
+# Tabla de Direccionamiento IPv4 NETWORK
 
-| Enlace (Conexión)      | Subred (IPv4)       | Direcciones IP Asignadas (IPv4)                                        |
-|------------------------|---------------------|-------------------------------------------------------------------------|
-| **R1_BOG ↔ ISP_BOG**   | IPv4: 86.106.80.0/24| R1_BOG Se0/0/0: 86.106.80.1, ISP_BOG Se0/0/0: 86.106.80.2               |
-| **ISP_BOG ↔ ISP_NET**  | IPv4: 86.106.80.0/24| ISP_BOG Se0/3/0: 86.106.80.3, ISP_NET Se0/3/0: 86.106.80.4              |
-| **ISP_BOG ↔ ISP_FL**   | IPv4: 86.106.80.0/24| ISP_BOG Se0/3/1: 86.106.80.5, ISP_FL Se0/3/1: 86.106.80.6               |
-| **ISP_NET ↔ ISP_FL**   | IPv4: 86.106.80.0/24| ISP_NET Se0/0/1: 86.106.80.7, ISP_FL Se0/0/1: 86.106.80.8               |
-| **ISP_NET ↔ ISP_ESP**  | IPv4: 86.106.80.0/24| ISP_NET Se0/3/1: 86.106.80.9, ISP_ESP Se0/3/1: 86.106.80.10             |
-| **ISP_FL ↔ ISP_ESP**   | IPv4: 86.106.80.0/24| ISP_FL Se0/3/0: 86.106.80.11, ISP_ESP Se0/3/0: 86.106.80.12             |
-| **ISP_ESP ↔ R2_ESP**   | IPv4: 86.106.80.0/24| ISP_ESP Se0/0/0: 86.106.80.13, R2_ESP Se0/0/0: 86.106.80.14             |
+| Enlace                         | Subred /30 (IPv4)   | IPs Asignadas                                                    |
+|---------------------------------|---------------------|------------------------------------------------------------------|
+| **R1_BOG ↔ ISP_BOG**           | 86.106.80.0/30      | R1_BOG: 86.106.80.1 / ISP_BOG: 86.106.80.2                       |
+| **ISP_BOG ↔ ISP_NET**          | 86.106.80.4/30      | ISP_BOG: 86.106.80.5 / ISP_NET: 86.106.80.6                      |
+| **ISP_BOG ↔ ISP_FL**           | 86.106.80.8/30      | ISP_BOG: 86.106.80.9 / ISP_FL: 86.106.80.10                      |
+| **ISP_NET ↔ ISP_FL**           | 86.106.80.12/30     | ISP_NET: 86.106.80.13 / ISP_FL: 86.106.80.14                     |
+| **ISP_NET ↔ ISP_ESP**          | 86.106.80.16/30     | ISP_NET: 86.106.80.17 / ISP_ESP: 86.106.80.18                    |
+| **ISP_FL ↔ ISP_ESP**           | 86.106.80.20/30     | ISP_FL: 86.106.80.21 / ISP_ESP: 86.106.80.22                     |
+| **ISP_ESP ↔ R2_ESP**           | 86.106.80.24/30     | ISP_ESP: 86.106.80.25 / R2_ESP: 86.106.80.26                     |
+| **GRE Tunnel R1_BOG ↔ R2_ESP** | 10.10.10.0/30       | R1_BOG: 10.10.10.1 / R2_ESP: 10.10.10.2                          |
 
 
 ## Configuraciones
