@@ -3,7 +3,7 @@
 ## Topología General del internet
 
 ### Routers De la red
-
+- IP ddress Space Internet 86.106.80.0/24
 - `ISP_NET` 
 - `ISP_BOG`
 - `ISP_FL`
@@ -12,7 +12,9 @@
 ### Routers Frontera
 
 - `R1_BOG`
+-  R1_BOG 2001:1200:FC13::/48
 - `R2_ESP` 
+-  R2_ESP 2001:1200"FD23::/48 
 
 ## Protocolos Configurados
 
