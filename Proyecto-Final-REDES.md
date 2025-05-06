@@ -148,3 +148,82 @@ Falla el tuner GRE en el R2_BOG
 
 
 
+
+# Topología – Intranet Bogotá y DMZ
+
+##  DMZ
+*(Sin cambios respecto a la imagen anterior)*
+
+- Conectada a **Router0** (`Fa0/0`)
+- **Switch:** `SW_DMZ`
+- **Dispositivos:**
+  - Web Server (`Fa0/2`)
+  - DNS Server (`Fa0/3`)
+  - Tracker Server (`Fa0/4`)
+
+---
+
+##  Intranet Bogotá
+
+- **Router0 (`Fa0/1`)** conecta a `SW1_Intranet` (switch central de distribución)
+
+`SW1_Intranet` interconecta con:
+
+- **SW2_Intranet** (izquierda)
+  - `PC0` (VLAN 10)
+  - `PC1` (VLAN 30)
+  - `DHCP Server` (VLAN 50)
+
+- **SW3_Intranet** (derecha)
+  - `PC2` (VLAN 10)
+  - `PC3` (VLAN 30)
+  - `Printer0` y `Printer1` (VLAN 50)
+  - `Beacon IoT`
+
+---
+
+##  Tareas Específicas (Actualizadas)
+
+| Área          | Tarea Específica |
+|---------------|------------------|
+| **VLANs Bogotá** | Crear:<br>- VLAN 10 (Guest - PC0, PC2)<br>- VLAN 30 (Internal - PC1, PC3)<br>- VLAN 50 (Server, Printer)<br>- VLAN 90 (Native) |
+| **Trunking**      | Configurar enlaces trunk:<br>- Router0 ↔ SW1_Intranet<br>- SW1 ↔ SW2 y SW3 |
+| **Enrutamiento**  | Configurar Router-on-a-Stick en Router0:<br>- Subinterfaces `Fa0/1.10`, `.30`, `.50`, `.90` |
+| **ACLs**          | Permitir:<br>- HTTPS (443) para VLAN 30 y 50<br>- HTTP (80) solo para VLAN 10 |
+| **DHCPv6**        | Configurado en el servidor de la VLAN 50 (modo stateful) |
+| **SNMP**          | Solo VLAN 30 con permisos SNMP |
+| **Bluetooth + TCP** | `PC4 (Tracker App)` detecta beacons y los envía por socket TCP al `Tracker Server` en la DMZ |
+
+---
+
+##  Tabla de Subneteo IPv6 (Intranet BOG y DMZ Actualizada)
+
+| Zona / VLAN | Descripción | Prefijo Base IPv6 | Subred /64 sugerida | Dispositivos / Interfaces involucrados |
+|-------------|-------------|-------------------|----------------------|----------------------------------------|
+| **DMZ**     | Servidores públicos (Web, DNS, Tracker) | `2001:1200:FC13::/48` | `2001:1200:FC13:1::/64` | Web, DNS, Tracker Servers |
+| **VLAN 10** | Invitados | `2001:1200:FA13::/48` | `2001:1200:FA13:10::/64` | PC0, PC2 |
+| **VLAN 30** | Usuarios internos | `2001:1200:FA13::/48` | `2001:1200:FA13:30::/64` | PC1, PC3 |
+| **VLAN 50** | Servidores internos e impresoras | `2001:1200:FA13::/48` | `2001:1200:FA13:50::/64` | DHCP Server, Printer0, Printer1 |
+| **VLAN 90** | Nativa / administración | `2001:1200:FA13::/48` | `2001:1200:FA13:90::/64` | Trunks SW ↔ Router y entre switches |
+
+---
+
+## Protocolos y Servicios Usados
+
+| Categoría          | Protocolo / Servicio         | Uso específico |
+|--------------------|------------------------------|----------------|
+| **VLAN / Capa 2**  | IEEE 802.1Q (Trunking)       | `SW1` como punto central, trunk con Router y otros SW |
+| **Enrutamiento**   | Router-on-a-Stick (`Fa0/1.X`) | Subinterfaces para cada VLAN en Router0 |
+| **DHCPv6**         | Stateful                     | Servidor DHCP en VLAN 50 asigna IPv6 |
+| **DNS**            | Servidor en DMZ              | Resuelve nombre del Web Server |
+| **Web**            | HTTP/HTTPS controlado por ACL| HTTP para VLAN 10, HTTPS para VLAN 30 y 50 |
+| **SNMPv3**         | Seguridad de gestión         | VLAN 30 puede hacer SNMP |
+| **ACLs IPv6**      | Control de tráfico por VLAN  | Configuradas en subinterfaces del router |
+| **TCP Bluetooth Tracker** | Comunicación IoT     | `PC4` detecta y transmite datos a `Tracker Server` |
+
+---
+
+
+
+
+
