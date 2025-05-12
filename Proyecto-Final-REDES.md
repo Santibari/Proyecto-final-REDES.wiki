@@ -182,7 +182,7 @@ Falla el tuner GRE en el R2_BOG
 
 ---
 
-##  Tareas Específicas (Actualizadas)
+##  Tareas Específicas 
 
 | Área          | Tarea Específica |
 |---------------|------------------|
@@ -196,7 +196,7 @@ Falla el tuner GRE en el R2_BOG
 
 ---
 
-##  Tabla de Subneteo IPv6 (Intranet BOG y DMZ Actualizada)
+##  Tabla de Subneteo IPv6 
 
 | Zona / VLAN | Descripción | Prefijo Base IPv6 | Subred /64 sugerida | Dispositivos / Interfaces involucrados |
 |-------------|-------------|-------------------|----------------------|----------------------------------------|
