@@ -379,7 +379,7 @@ La solución fue **usar las plantillas internas que sí funcionan en Packet Trac
 - `TCP Server - Python` para el Tracker Server (Relay)
 - `TCP Server - Python` para PC7 (Dashboard)
 
-Estas plantillas usan un módulo especial llamado `tcp`, que permite realizar conexiones TCP simuladas en Packet Tracer. Adaptamos todo el flujo del tracker a este modelo, y limpiamos el código de caracteres especiales (emojis, tildes, comillas raras), lo que también causaba errores.
+Estas plantillas usan un módulo especial llamado `tcp`, que permite realizar conexiones TCP simuladas en Packet Tracer. Adaptamos todo el flujo del tracker a este modelo, y limpiamos el código de caracteres especiales, lo que también causaba errores.
 
 ---
 
@@ -394,10 +394,7 @@ Estas plantillas usan un módulo especial llamado `tcp`, que permite realizar co
 ---
 
 ## 🧠 Conclusión
-
-El problema fue causado por una limitación del entorno de simulación (Packet Tracer), no del código. La solución consistió en adaptarse al motor interno que permite simular sockets (`tcp`), ajustar bien las IPs, puertos, y limpiar todo el código.
-
-Después de muchos intentos y pruebas, el sistema quedó funcionando correctamente, cumpliendo con todos los requisitos de envío de datos, reenvío y visualización.
+ La solución consistió en adaptarse al motor interno que permite simular sockets (`tcp`), ajustar bien las IPs, puertos, y limpiar todo el código.Después de muchos intentos y pruebas, el sistema quedó funcionando correctamente, cumpliendo con todos los requisitos de envío de datos, reenvío y visualización.
 
 
 
