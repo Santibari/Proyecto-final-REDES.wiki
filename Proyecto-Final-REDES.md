@@ -152,7 +152,6 @@ Falla el tuner GRE en el R2_BOG
 # Topología – Intranet Bogotá y DMZ
 
 ##  DMZ
-*(Sin cambios respecto a la imagen anterior)*
 
 - Conectada a **Router0** (`Fa0/0`)
 - **Switch:** `SW_DMZ`
@@ -223,6 +222,76 @@ Falla el tuner GRE en el R2_BOG
 
 ---
 
+
+# Intranet MAD (España)
+
+## 1. Topología
+
+La Intranet MAD está compuesta por:
+
+- 1 Router R2_ESP (modelo 2811)
+- 1 Multilayer Switch (MLS)
+- 2 Switches de acceso (SW4_Intranet y SW5_Intranet, modelo 2960)
+- Dispositivos finales: PC5 a PC8, Printer2 y Printer3
+
+Los switches están conectados entre sí mediante enlaces trunk, al igual que con el MLS y el router. Las VLANs utilizadas son:
+
+- VLAN 20: Guest (PC5, PC8)
+- VLAN 40: Internal (PC6, PC7)
+- VLAN 60: Server/Printer (Printer2, Printer3)
+- VLAN 100: Native (trunk)
+
+## 2. Espacio de direccionamiento IPv6
+
+Prefijo base: `2001:1200:FB23::/48`
+
+| VLAN  | Subred                        | Gateway                         |
+|-------|-------------------------------|----------------------------------|
+| 20    | 2001:1200:FB23:20::/64        | 2001:1200:FB23:20::1             |
+| 40    | 2001:1200:FB23:40::/64        | 2001:1200:FB23:40::1             |
+| 60    | 2001:1200:FB23:60::/64        | 2001:1200:FB23:60::1             |
+| Trunk | 2001:1200:FD23::/64           | 2001:1200:FD23::1 (MLS) / ::2 (R2_ESP) |
+
+DNS: `2001:1200:FC13:1::2`  
+Servidor Web: `2001:1200:FC13:1::3`
+
+## 3. Protocolos y servicios utilizados
+
+- **IPv6**: direccionamiento principal
+- **DHCPv6**: entregado desde el router para VLANs 20, 40 y 60
+- **Spanning Tree Protocol (STP)**: para evitar bucles, SW5_Intranet es el switch prioritario
+- **Encapsulación IEEE 802.1Q**: en todos los enlaces trunk
+- **ACL (IPv6)**: aplicada en el router para controlar acceso HTTP/HTTPS al servidor Web
+
+## 4. Justificación de decisiones
+
+- Se eligió pasar el enrutamiento y DHCP al router debido a las limitaciones del MLS en Packet Tracer (no soporta `ipv6 unicast-routing`)
+- STP se activó para asegurar redundancia y estabilidad en caso de enlaces redundantes
+
+## 5. Problemas encontrados y soluciones
+
+| Problema                                                 | Solución                                                                                     |
+|----------------------------------------------------------|----------------------------------------------------------------------------------------------|
+| `ipv6 unicast-routing` no disponible en MLS              | Se trasladó el enrutamiento al router utilizando subinterfaces                               |
+| Error al usar `switchport mode trunk` en MLS             | Se especificó primero `switchport trunk encapsulation dot1q`                                 |
+| VLAN Native mismatch (error CDP / STP)                   | Se configuró `switchport trunk native vlan 100` en ambos extremos de cada enlace trunk       |
+| STP no bloqueaba ningún puerto                          | Se comprobó que no existía bucle físico real; STP funcionaba correctamente                  |
+
+## 6. Switch prioritario para STP
+
+- SW5_Intranet tiene prioridad 4096
+- SW4_Intranet tiene prioridad 8192
+
+## 7. Comprobación de configuraciones realizadas
+
+Para verificar que las configuraciones están activas y funcionando correctamente, se utilizaron los siguientes comandos en cada componente:
+
+### Router R2_ESP:
+```bash
+show ipv6 interface brief
+show running-config
+show ipv6 dhcp pool
+show access-lists
 
 
 
