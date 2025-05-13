@@ -358,4 +358,46 @@ show spanning-tree
 show interfaces trunk
 show running-config
 
+## 🔧 Problemas enfrentados y solución aplicada
+
+### 🧨 Problema principal
+
+Al intentar implementar la comunicación entre PC4, el servidor y el dashboard usando **sockets TCP en Python**, Cisco Packet Tracer arrojaba errores como:
+
+
+Este problema se debe a que Packet Tracer usa un motor llamado **Skulpt**, que no soporta el módulo estándar `socket` de Python. Intentamos ejecutar código correcto, pero el entorno simplemente no lo permite, lo que bloqueó por completo el envío y recepción de mensajes TCP.
+
+Esto nos tomó bastante tiempo, ya que el error no estaba en el código, sino en la propia herramienta.
+
+---
+
+### ✅ Solución aplicada
+
+La solución fue **usar las plantillas internas que sí funcionan en Packet Tracer**, específicamente:
+
+- `TCP Client - Python` para PC4 (Tracker App)
+- `TCP Server - Python` para el Tracker Server (Relay)
+- `TCP Server - Python` para PC7 (Dashboard)
+
+Estas plantillas usan un módulo especial llamado `tcp`, que permite realizar conexiones TCP simuladas en Packet Tracer. Adaptamos todo el flujo del tracker a este modelo, y limpiamos el código de caracteres especiales (emojis, tildes, comillas raras), lo que también causaba errores.
+
+---
+
+### ⚙️ Cómo funciona el código final
+
+- **PC4 (Tracker App)**: escucha datos Bluetooth simulados del beacon BLE, genera mensajes con ID, posición `(x, y)` y estado físico del empleado. Si la conexión TCP está activa, envía el mensaje al servidor. Si no, lo guarda en un buffer.
+
+- **Tracker Server (Relay)**: recibe los mensajes de PC4 como servidor TCP y los reenvía por TCP como cliente hacia el Dashboard en PC7. Si el dashboard no está conectado, también guarda los mensajes temporalmente.
+
+- **PC7 (Tracker Dashboard)**: recibe los datos reenviados por el servidor y los muestra en consola. Este es el punto donde Recursos Humanos o seguridad pueden monitorear la actividad del empleado en tiempo real.
+
+---
+
+## 🧠 Conclusión
+
+El problema fue causado por una limitación del entorno de simulación (Packet Tracer), no del código. La solución consistió en adaptarse al motor interno que permite simular sockets (`tcp`), ajustar bien las IPs, puertos, y limpiar todo el código.
+
+Después de muchos intentos y pruebas, el sistema quedó funcionando correctamente, cumpliendo con todos los requisitos de envío de datos, reenvío y visualización.
+
+
 
