@@ -274,6 +274,25 @@ Falla el tuner GRE en el R2_BOG
 
 ---
 
+## Pruebas de Funcionamiento
+### 1. Asignación por DHCPv6
+
+A continuación se visualizan las direcciones asignadas a todos los dispositivos:
+![image](https://github.com/user-attachments/assets/c6698200-a7d5-489f-aa45-306e35327739)
+
+2. Ping por VLAN
+
+Desde el PC0:
+![image](https://github.com/user-attachments/assets/818351b5-bf87-4e9d-957c-d8626f5ab100)
+
+Desde el PC1: 
+![image](https://github.com/user-attachments/assets/ff856b14-419b-4463-94e7-20ee48725643)
+
+3. Resolución DNS
+![image](https://github.com/user-attachments/assets/e09cc840-edf6-46b9-a6c7-60893092342c)
+
+
+
 
 # Intranet MAD (España)
 
@@ -357,44 +376,5 @@ show vlan brief
 show spanning-tree
 show interfaces trunk
 show running-config
-
-## 🔧 Problemas enfrentados y solución aplicada usando Sockets
-
-### 🧨 Problema principal
-
-Al intentar implementar la comunicación entre PC4, el servidor y el dashboard usando **sockets TCP en Python**, Cisco Packet Tracer arrojaba errores como:
-
-
-Este problema se debe a que Packet Tracer usa un motor llamado **Skulpt**, que no soporta el módulo estándar `socket` de Python. Intentamos ejecutar código correcto, pero el entorno simplemente no lo permite, lo que bloqueó por completo el envío y recepción de mensajes TCP.
-
-Esto nos tomó bastante tiempo, ya que el error no estaba en el código, sino en la propia herramienta.
-
----
-
-### ✅ Solución aplicada
-
-La solución fue **usar las plantillas internas que sí funcionan en Packet Tracer**, específicamente:
-
-- `TCP Client - Python` para PC4 (Tracker App)
-- `TCP Server - Python` para el Tracker Server (Relay)
-- `TCP Server - Python` para PC7 (Dashboard)
-
-Estas plantillas usan un módulo especial llamado `tcp`, que permite realizar conexiones TCP simuladas en Packet Tracer. Adaptamos todo el flujo del tracker a este modelo, y limpiamos el código de caracteres especiales, lo que también causaba errores.
-
----
-
-### ⚙️ Cómo funciona el código final
-
-- **PC4 (Tracker App)**: escucha datos Bluetooth simulados del beacon BLE, genera mensajes con ID, posición `(x, y)` y estado físico del empleado. Si la conexión TCP está activa, envía el mensaje al servidor. Si no, lo guarda en un buffer.
-
-- **Tracker Server (Relay)**: recibe los mensajes de PC4 como servidor TCP y los reenvía por TCP como cliente hacia el Dashboard en PC7. Si el dashboard no está conectado, también guarda los mensajes temporalmente.
-
-- **PC7 (Tracker Dashboard)**: recibe los datos reenviados por el servidor y los muestra en consola. Este es el punto donde Recursos Humanos o seguridad pueden monitorear la actividad del empleado en tiempo real.
-
----
-
-## 🧠 Conclusión
- La solución consistió en adaptarse al motor interno que permite simular sockets (`tcp`), ajustar bien las IPs, puertos, y limpiar todo el código.Después de muchos intentos y pruebas, el sistema quedó funcionando correctamente, cumpliendo con todos los requisitos de envío de datos, reenvío y visualización.
-
 
 
