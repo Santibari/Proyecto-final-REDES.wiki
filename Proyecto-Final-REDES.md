@@ -280,15 +280,17 @@ Falla el tuner GRE en el R2_BOG
 A continuación se visualizan las direcciones asignadas a todos los dispositivos:
 ![image](https://github.com/user-attachments/assets/c6698200-a7d5-489f-aa45-306e35327739)
 
-2. Ping por VLAN
+### 2. Ping por VLAN
 
 Desde el PC0:
+
 ![image](https://github.com/user-attachments/assets/818351b5-bf87-4e9d-957c-d8626f5ab100)
 
 Desde el PC1: 
+
 ![image](https://github.com/user-attachments/assets/ff856b14-419b-4463-94e7-20ee48725643)
 
-3. Resolución DNS
+###3. Resolución DNS
 ![image](https://github.com/user-attachments/assets/e09cc840-edf6-46b9-a6c7-60893092342c)
 
 
