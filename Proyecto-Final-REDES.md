@@ -358,7 +358,7 @@ show spanning-tree
 show interfaces trunk
 show running-config
 
-## 🔧 Problemas enfrentados y solución aplicada
+## 🔧 Problemas enfrentados y solución aplicada usando Sockets
 
 ### 🧨 Problema principal
 
