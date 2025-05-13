@@ -290,7 +290,7 @@ Desde el PC1:
 
 ![image](https://github.com/user-attachments/assets/ff856b14-419b-4463-94e7-20ee48725643)
 
-###3. Resolución DNS
+### 3. Resolución DNS
 ![image](https://github.com/user-attachments/assets/e09cc840-edf6-46b9-a6c7-60893092342c)
 
 
