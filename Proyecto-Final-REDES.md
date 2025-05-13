@@ -287,12 +287,23 @@ Servidor Web: `2001:1200:FC13:1::3`
 Para verificar que las configuraciones están activas y funcionando correctamente, se utilizaron los siguientes comandos en cada componente:
 
 ### Router R2_ESP:
-```bash
+
 show ipv6 interface brief
 show running-config
 show ipv6 dhcp pool
 show access-lists
 
+### Multilayer Switch (MLS):
 
+show interfaces trunk
+show vlan brief
+show running-config
+
+### SW4_Intranet / SW5_Intranet:
+
+show vlan brief
+show spanning-tree
+show interfaces trunk
+show running-config
 
 
