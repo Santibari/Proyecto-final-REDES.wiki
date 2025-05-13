@@ -207,6 +207,58 @@ Falla el tuner GRE en el R2_BOG
 
 ---
 
+# Plan de Direccionamiento IPv6 
+
+## Prefijos principales
+
+- Intranet Bogotá: `2001:1200:FA13::/48`
+- DMZ (Servidores): `2001:1200:FC13:1::/64`
+
+---
+
+## Direccionamiento del Router (Router0)
+
+| Interfaz         | VLAN / Zona        | Dirección IPv6                  | Descripción                    |
+|------------------|--------------------|----------------------------------|--------------------------------|
+| `fa0/1.10`       | VLAN 10 (Guest)    | `2001:1200:FA13:10::1/64`        | Gateway para invitados         |
+| `fa0/1.30`       | VLAN 30 (Internos) | `2001:1200:FA13:30::1/64`        | Gateway para usuarios internos |
+| `fa0/1.50`       | VLAN 50 (Servers)  | `2001:1200:FA13:50::1/64`        | Gateway para impresoras        |
+| `fa0/1.90`       | VLAN 90 (Trunk)    | `2001:1200:FA13:90::1/64`        | Nativa / administración        |
+| `fa0/0`          | DMZ                | `2001:1200:FC13:1::1/64`         | Gateway para servidores        |
+
+---
+
+## Direccionamiento de Dispositivos Finales
+
+| Dispositivo       | VLAN / Zona        | IPv6 esperado (`/64`)            | Método    | Observación                    |
+|-------------------|--------------------|----------------------------------|-----------|-------------------------------|
+| PC0               | VLAN 10 (Guest)    | `2001:1200:FA13:10::/64`         | DHCPv6    | Solo acceso HTTP              |
+| PC2               | VLAN 10 (Guest)    | `2001:1200:FA13:10::/64`         | DHCPv6    | Solo acceso HTTP              |
+| PC1               | VLAN 30 (Internos) | `2001:1200:FA13:30::/64`         | DHCPv6    | Solo acceso HTTPS             |
+| PC3               | VLAN 30 (Internos) | `2001:1200:FA13:30::/64`         | DHCPv6    | Solo acceso HTTPS             |
+| Printer0          | VLAN 50 (Servers)  | `2001:1200:FA13:50::/64`         | DHCPv6    | Solo acceso HTTPS             |
+| Printer1          | VLAN 50 (Servers)  | `2001:1200:FA13:50::/64`         | DHCPv6    | Solo acceso HTTPS             |
+
+---
+
+## Pools DHCPv6
+
+| Pool              | Prefijo IPv6                | Asociado a        |
+|------------------|-----------------------------|-------------------|
+| `DHCPV6-POOL-10` | `2001:1200:FA13:10::/64`     | VLAN 10 (Guest)   |
+| `DHCPV6-POOL-30` | `2001:1200:FA13:30::/64`     | VLAN 30 (Internos)|
+| `DHCPV6-POOL`    | `2001:1200:FA13:50::/64`     | VLAN 50 (Printers)|
+
+---
+
+## Notas
+
+- Todas las interfaces del router tienen `ipv6 nd managed-config-flag` para activar DHCPv6 stateful.
+- DNS Server responde a `www.sagacrestudiantes.net` desde la DMZ.
+- Web Server es accesible por HTTPS (443) o HTTP (80) según control por ACLs.
+- ACLs se aplican en subinterfaces de Router0 para filtrar acceso por VLAN y protocolo.
+
+
 ## Protocolos y Servicios Usados
 
 | Categoría          | Protocolo / Servicio         | Uso específico |
