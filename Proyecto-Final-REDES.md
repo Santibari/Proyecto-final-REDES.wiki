@@ -4,6 +4,24 @@
 
 ## 1. introducción he objetivos:
 
+En el contexto actual de transformación digital, las redes de comunicación se han convertido en un pilar fundamental para el funcionamiento eficiente, seguro y escalable de las organizaciones. Este proyecto final tuvo como propósito aplicar de manera integrada los conocimientos adquiridos a lo largo del curso, mediante el diseño, configuración y simulación de una red corporativa moderna utilizando Cisco Packet Tracer. La solución propuesta contempla aspectos clave como el direccionamiento dual IPv4/IPv6, la implementación de servicios esenciales como HTTPs, DNS, VPN IPsec, y la integración de aplicaciones para el seguimiento remoto de empleados utilizando sockets TCP y tecnologías como Bluetooth. Además, se evaluó la interoperabilidad y seguridad de la red mediante filtros ACL, protocolos de enrutamiento, y gestión con SNMP, lo que permitió construir una infraestructura de red sólida y alineada con escenarios empresariales reales.
+
+Objetivos:
+
+1. Diseñar e implementar una topología de red empresarial que integre tecnologías LAN y WAN con direccionamiento dual IPv4/IPv6.
+
+2. Configurar y validar servicios de red fundamentales como DHCP, DNS, HTTPs, VPN IPsec y mecanismos de migración a IPv6, garantizando la conectividad y seguridad entre las distintas intranets.
+
+3. Aplicar filtros ACL que controlen el acceso a servicios web según el perfil de usuario y la ubicación dentro de la red.
+
+4. Implementar y evaluar protocolos de enrutamiento dinámico (OSPF, EIGRP) y comunicación intra e inter VLAN mediante enlaces troncales IEEE 802.1q.
+
+5. Desarrollar una solución de seguimiento remoto ("Employee Tracker") que permita visualizar en tiempo real la ubicación y nivel de actividad de los empleados, integrando comunicación de datos por sockets TCP.
+
+6. Gestionar la red mediante SNMP, restringiendo el acceso a las VLAN autorizadas y validando la funcionalidad mediante simulaciones.
+
+## Topología De La RED
+
 ### Routers De la red
 - IP ddress Space Internet 86.106.80.0/24
 - `ISP_NET` 
