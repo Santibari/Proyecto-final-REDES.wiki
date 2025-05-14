@@ -573,6 +573,8 @@ Para lograr lo anterior, se emplean múltiples tecnologías y protocolos de enru
 
 ### GRE (Túnel sobre IPv6 encapsulado en IPv4)
 
+![image](https://github.com/user-attachments/assets/8c2dc8ca-b278-42df-a0b7-d5f9514ba6ad)
+
 - Tipo: Protocolo de encapsulamiento.
 - Uso: Entre ISP_BOG e ISP_ESP.
 - Justificación: GRE permite encapsular tráfico IPv6 dentro de paquetes IPv4, facilitando el transporte de IPv6 a través de una infraestructura IPv4. Es ideal cuando el backbone (como Internet) aún no soporta IPv6 de forma nativa.
