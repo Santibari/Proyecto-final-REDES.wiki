@@ -206,6 +206,51 @@ Una vez reservado un /48 por zona, cada VLAN se asigna a una subred única de /6
 | VLAN 50  | `2001:1200:FA13:50::/64`      | Servidores internos – DHCP, impresoras   |
 | VLAN 90  | `2001:1200:FA13:90::/64`      | VLAN nativa / Trunk y gestión            |
 
+##### 2.2 Direccionamiento IPv4
+
+##### ¿Por qué se utiliza una subred /30?
+
+En redes IPv4, las subredes `/30` son comúnmente utilizadas para **enlaces punto a punto entre routers**, debido a que:
+
+- Solo se requieren **2 direcciones IP utilizables** (una por cada extremo del enlace).
+- Una subred /30 proporciona 4 direcciones:
+  - 1 para la red (ID de subred)
+  - 2 hosts utilizables
+  - 1 para broadcast
+- Reduce el **desperdicio de direcciones** en comparación con subredes más grandes.
+
+##### Cálculo:
+
+- 2 bits para hosts → 2² = **4 direcciones**
+- 4 - 2 (una para red, una para broadcast) = **2 hosts útiles**
+
+---
+
+##### Red base y diseño
+
+Se parte de la red `86.106.80.0/24` para todo el **backbone (Internet)** y se divide en subredes /30 para cada enlace entre routers.
+
+#### ¿Cuántas subredes caben en /24 usando /30?
+
+- `/24` → 256 direcciones posibles  
+- `/30` → 4 direcciones por subred  
+- **256 / 4 = 64 subredes posibles**
+
+---
+
+##### Subneteo manual paso a paso
+
+Cada subred /30 incrementa de 4 en 4:
+
+| Subred # | Subred ID        | Rango de hosts                | Broadcast         | Uso previsto              |
+|----------|------------------|-------------------------------|-------------------|---------------------------|
+| 1        | 86.106.80.0/30   | 86.106.80.1 – 86.106.80.2     | 86.106.80.3       | Reservada                 |
+| 2        | 86.106.80.4/30   | 86.106.80.5 – 86.106.80.6     | 86.106.80.7       | R1_BOG ↔ ISP_BOG          |
+| 3        | 86.106.80.8/30   | 86.106.80.9 – 86.106.80.10    | 86.106.80.11      | ISP_BOG ↔ ISP_FL          |
+| 4        | 86.106.80.12/30  | 86.106.80.13 – 86.106.80.14   | 86.106.80.15      | ISP_BOG ↔ ISP_NET         |
+| 5        | 86.106.80.16/30  | 86.106.80.17 – 86.106.80.18   | 86.106.80.19      | ISP_NET ↔ ISP_ESP         |
+| 6        | 86.106.80.20/30  | 86.106.80.21 – 86.106.80.22   | 86.106.80.23      | ISP_FL ↔ ISP_ESP          |
+| 7        | 86.106.80.24/30  | 86.106.80.25 – 86.106.80.26   | 86.106.80.27      | ISP_ESP ↔ R2_ESP          |
 
 #### 3. Configuración Intranet BOG
 
