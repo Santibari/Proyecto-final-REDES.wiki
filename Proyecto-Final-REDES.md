@@ -891,6 +891,17 @@ def main():
 if __name__ == "__main__":
 	main()
 ```
+#### Demostración de funcionalidad:
+
+La siguiente imagen muestra la ejecución simultánea de los tres componentes del sistema Tracker App:
+
+- **PC4 (izquierda)** ejecutando la Tracker App con Bluetooth y TCP Client.
+- **Tracker Server (centro)** actuando como relay entre PC4 y PC7.
+- **PC7 (derecha)** ejecutando el Tracker Dashboard (TCP Server).
+
+![image](https://github.com/user-attachments/assets/223926fa-b9d9-402c-8db4-098d865f0aaa)
+
+El sistema funcionó correctamente porque cada uno de los componentes cumplió su rol esperado en el flujo de comunicación: PC4 detectó datos del beacon a través de Bluetooth y los almacenó temporalmente cuando no había conexión TCP; una vez que el Tracker Server estableció conexión con el Dashboard (PC7), reenviaron los datos almacenados, lo que confirma que el buffer en ambos extremos funcionó adecuadamente. Además, el Dashboard escuchó exitosamente en el puerto TCP correspondiente y recibió los mensajes reenviados, demostrando que la arquitectura cliente-servidor basada en sockets TCP sobre IPv6 y la lógica de reintento de conexión fueron implementadas de forma eficaz.
 
 ## 4. Resultados y Análisis 
 #### ¿Cuántas subredes se necesitan?
