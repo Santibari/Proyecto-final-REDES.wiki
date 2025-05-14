@@ -428,7 +428,7 @@ show running-config
 
 # Resultados y Análisis 
 
-##Diseño Estructurado
+## Diseño Estructurado
 
 ### ¿Cuántas subredes se necesitan?
 Se necesitan al menos **10 subredes**, distribuidas entre Intranet Bogotá, DMZ y la Intranet Madrid. Cada VLAN tiene su propia subred /64, además de una para la DMZ y una de trunking en Madrid.
