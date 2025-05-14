@@ -2,7 +2,7 @@
 
 ## Grupo 3: Santiago Bazzani Roncón, Gabriela Bejarano, Cristian Castañeda
 
-## 1. introducción he objetivos:
+## 1. Introducción de Objetivos:
 
 Este proyecto final de la asignatura Redes y Comunicación de Datos tiene como objetivo el diseño, configuración y simulación de una red empresarial utilizando Cisco Packet Tracer. La topología planteada integra tecnologías LAN y WAN, e involucra el direccionamiento dual IPv4 e IPv6, el uso de switches multicapa, la implementación de VLANs, enlaces troncales y protocolos de enrutamiento como OSPFv2 y EIGRPv6. Además, se incorporan servicios esenciales como DHCP, DNS, HTTPs, VPN IPsec y SNMP, con un enfoque en la segmentación, seguridad y administración eficiente del tráfico.
 
@@ -32,7 +32,7 @@ Se utilizó un Gabinete Wall Mount de 8 unidades (U) como punto central de inter
 
 - Acomodar Switches de acceso.
 
-- Montar Patch Panels de 24 puertos.
+- Montar Patch Panels de 24 o más puertos.
 
 - Gestionar el ordenado ingreso de cables provenientes de las salidas de usuario (Faceplates o cajas de red).
 
