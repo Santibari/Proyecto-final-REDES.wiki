@@ -22,7 +22,7 @@ Objetivos:
 
 6. Gestionar la red mediante SNMP, restringiendo el acceso a las VLAN autorizadas y validando la funcionalidad mediante simulaciones.
 
-## Topología De La RED
+## 2. Topología De La RED:
 
 ### 1. Cableado estructurado y consideraciones físicas
 
