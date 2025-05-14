@@ -935,7 +935,12 @@ Se necesitan al menos **10 subredes**, distribuidas entre Intranet Bogotá, DMZ 
 | Enlaces Trunk MAD  | Estáticas              | Asignadas manualmente entre R2_ESP y MLS/Switches          |
 
 Flujo de datos y comunicación
-El flujo bidireccional de datos
+![image](https://github.com/user-attachments/assets/76d6f120-85c8-4b1e-bc1e-385be759b387)
+![image](https://github.com/user-attachments/assets/8a5628ed-a45c-433f-b96d-181a5c417ebc)
+![image](https://github.com/user-attachments/assets/a84c31de-2a80-40eb-9d3b-57d322a3feb0)
+![image](https://github.com/user-attachments/assets/11c9435d-46e9-4fe7-a0b5-dce3102ab078)
+
+
 Flujo bidireccional de mensajes SNMP
 
 ## 5. Retos Presentados 
