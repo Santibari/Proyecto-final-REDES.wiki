@@ -32,7 +32,7 @@ Se utilizó un Gabinete Wall Mount de 8 unidades (U) como punto central de inter
 
 - Acomodar Switches de acceso.
 
-- Montar Patch Panels de 24 o más puertos.
+- Montar Patch Panels de 24 puertos.
 
 - Gestionar el ordenado ingreso de cables provenientes de las salidas de usuario (Faceplates o cajas de red).
 
