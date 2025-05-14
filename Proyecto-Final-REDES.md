@@ -165,7 +165,7 @@ Se eligió una topología jerárquica en estrella, con switches de acceso, distr
 
 #### 2.1 Direccionamiento IPv6
 
-##### Elección del prefijo /48 por zona
+#### Elección del prefijo /48 por zona
 
 En IPv6, la asignación de direcciones sigue las recomendaciones del [RFC 4291](https://datatracker.ietf.org/doc/html/rfc4291) y el plan de direccionamiento jerárquico definido por IANA. Se eligió un prefijo /48 para cada zona principal de la topología (Bogotá, Madrid y la DMZ) por las siguientes razones:
 
@@ -179,7 +179,7 @@ En IPv6, la asignación de direcciones sigue las recomendaciones del [RFC 4291](
 
 ---
 
-##### Prefijos utilizados
+#### Prefijos utilizados
 
 | Zona     | Prefijo asignado          | Justificación técnica                                                                 |
 |----------|---------------------------|----------------------------------------------------------------------------------------|
@@ -190,7 +190,7 @@ En IPv6, la asignación de direcciones sigue las recomendaciones del [RFC 4291](
 
 ---
 
-##### Subneteo dentro del /48 → Asignación de /64 por VLAN
+#### Subneteo dentro del /48 → Asignación de /64 por VLAN
 
 Una vez reservado un /48 por zona, cada VLAN se asigna a una subred única de /64, cumpliendo con:
 
@@ -206,9 +206,9 @@ Una vez reservado un /48 por zona, cada VLAN se asigna a una subred única de /6
 | VLAN 50  | `2001:1200:FA13:50::/64`      | Servidores internos – DHCP, impresoras   |
 | VLAN 90  | `2001:1200:FA13:90::/64`      | VLAN nativa / Trunk y gestión            |
 
-##### 2.2 Direccionamiento IPv4
+### 2.2 Direccionamiento IPv4
 
-##### ¿Por qué se utiliza una subred /30?
+#### ¿Por qué se utiliza una subred /30?
 
 En redes IPv4, las subredes `/30` son comúnmente utilizadas para **enlaces punto a punto entre routers**, debido a que:
 
@@ -219,14 +219,14 @@ En redes IPv4, las subredes `/30` son comúnmente utilizadas para **enlaces punt
   - 1 para broadcast
 - Reduce el **desperdicio de direcciones** en comparación con subredes más grandes.
 
-##### Cálculo:
+#### Cálculo:
 
 - 2 bits para hosts → 2² = **4 direcciones**
 - 4 - 2 (una para red, una para broadcast) = **2 hosts útiles**
 
 ---
 
-##### Red base y diseño
+#### Red base y diseño
 
 Se parte de la red `86.106.80.0/24` para todo el **backbone (Internet)** y se divide en subredes /30 para cada enlace entre routers.
 
@@ -238,7 +238,7 @@ Se parte de la red `86.106.80.0/24` para todo el **backbone (Internet)** y se di
 
 ---
 
-##### Subneteo manual paso a paso
+#### Subneteo manual 
 
 Cada subred /30 incrementa de 4 en 4:
 
