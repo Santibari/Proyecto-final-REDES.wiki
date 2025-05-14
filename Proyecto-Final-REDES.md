@@ -542,12 +542,166 @@ ping 2001:1200:FC13:1::3  # Web
 #### 3. Prueba WebService http y https 
 ![image](https://github.com/user-attachments/assets/fe8f9e58-59d9-4a9e-aa38-2058306ca920)
 
-
-
-
-
-
 #### 6. Configuración Internet
+
+### Configuración de Enlaces IPv4 y Túnel GRE sobre IPv6
+
+### Fundamento Teórico General
+
+En entornos corporativos distribuidos, como el simulado en este proyecto, es indispensable diseñar una red robusta que garantice:
+
+- Conectividad eficiente entre múltiples sedes (Intranet BOG y Intranet MAD).
+- Seguridad en la transmisión de datos sensibles.
+- Escalabilidad ante futuros crecimientos de infraestructura.
+- Compatibilidad entre versiones de protocolos (IPv4 e IPv6).
+
+Para lograr lo anterior, se emplean múltiples tecnologías y protocolos de enrutamiento que permiten tanto el transporte de datos a través de distintos dominios de red como la protección y administración del tráfico.
+
+### Protocolos Utilizados y Justificación
+
+### EIGRP (ASN 80)
+
+- Tipo: Protocolo de enrutamiento vector-distancia mejorado (IGP).
+- Uso: Se aplicó en los routers fronterizos (R1_BOG, R2_ESP) y en los ISPs intermedios (ISP_BOG, ISP_FL).
+- Justificación: Permite un rápido cálculo de rutas y convergencia eficiente dentro de las redes locales IPv4. Además, facilita la redistribución con otros protocolos como OSPFv2.
+
+### OSPFv2 (Área 0)
+
+- Tipo: Protocolo de enrutamiento de estado de enlace.
+- Uso: En los routers ISP (ISP_BOG, ISP_FL, ISP_NET, ISP_ESP) para gestionar la malla de interconexión.
+- Justificación: OSPFv2 se adapta mejor a topologías jerárquicas, y su diseño basado en áreas mejora la estabilidad y escalabilidad de redes grandes.
+
+### GRE (Túnel sobre IPv6 encapsulado en IPv4)
+
+- Tipo: Protocolo de encapsulamiento.
+- Uso: Entre ISP_BOG e ISP_ESP.
+- Justificación: GRE permite encapsular tráfico IPv6 dentro de paquetes IPv4, facilitando el transporte de IPv6 a través de una infraestructura IPv4. Es ideal cuando el backbone (como Internet) aún no soporta IPv6 de forma nativa.
+
+### IPsec (VPN)
+
+- Tipo: Protocolo de seguridad para túneles.
+- Uso: Entre R1_BOG y R2_ESP.
+- Justificación: Asegura confidencialidad, integridad y autenticación del tráfico encapsulado en el túnel GRE.
+
+### RIPng o OSPFv3 sobre el túnel
+
+- Tipo: Protocolos de enrutamiento IPv6.
+- Uso: Para enrutar redes IPv6 a través del túnel GRE.
+- Justificación: Permiten la convergencia automática de rutas IPv6 a través del túnel.
+
+### Diseño y Justificación del Túnel GRE
+
+### ¿Por qué ISP_BOG ↔ ISP_ESP?
+
+- Separación de responsabilidades: Los routers ISP se encargan de transportar el tráfico intersede, liberando a los routers fronterizos (R1_BOG, R2_ESP) para gestionar solo el acceso local.
+- Topología centralizada: Esta ubicación aprovecha la arquitectura jerárquica del backbone ISP.
+- Escalabilidad: Es más fácil añadir nuevas sedes sin tener que modificar los túneles en los bordes.
+
+### ¿Por qué usar GRE?
+
+- GRE permite encapsular tráfico IPv6 en una red IPv4.
+- Soporta múltiples tipos de tráfico, incluso multicast, lo cual no es posible con túneles IPIP simples.
+- Junto con IPsec, ofrece una solución segura y versátil.
+
+### Configuración del Túnel GRE
+
+### En ISP_BOG:
+```bash
+interface Tunnel0
+ description TUNEL_IPv6_ISP_BOG_TO_ISP_ESP
+ ipv6 address 3000::1/112
+ tunnel source 86.106.80.5
+ tunnel destination 86.106.80.18
+ tunnel mode ipv6ip
+
+### En ISP_ESP:
+interface Tunnel0
+ description TUNEL_IPv6_ISP_ESP_TO_ISP_BOG
+ ipv6 address 3000::2/112
+ tunnel source 86.106.80.18
+ tunnel destination 86.106.80.5
+ tunnel mode ipv6ip
+
+### Verificación del Túnel
+
+show ipv6 interface Tunnel30
+show ipv6 route
+show interface Tunnel30
+ping ipv6 3000::2     # desde ISP_BOG
+ping ipv6 3000::1     # desde ISP_ESP
+
+### Enrutamiento sobre el túnel (RIPng)
+ipv6 router rip RED_IPV6
+ redistribute connected
+!
+interface Tunnel30
+ ipv6 rip RED_IPV6 enable
+
+## Evidencias y Verificacion de funcionamiento
+
+### R1_BOG (IPv4, IPv6, GRE, IPsec, EIGRP, OSPFv3)
+
+Interfaces:
+![image](https://github.com/user-attachments/assets/dccc188a-8532-46d5-b9f2-9ace57f05f3a)
+
+Enrrutamiento IVP4 (EIGRP):
+![image](https://github.com/user-attachments/assets/d6a3b806-e302-4d93-827c-90999e93444a)
+
+Enrrutamiento IPv6 (OSPF por tuner)
+![image](https://github.com/user-attachments/assets/7a1f4493-7033-4af6-8e52-14678fcc85d5)
+
+Tunel GRE:
+![image](https://github.com/user-attachments/assets/2eef9715-ce2a-4a72-a4aa-956ec6d50a1d)
+
+Pings:
+
+### ISP_BOG (IPv4, EIGRP, OSPFv2)
+
+Interfces:
+![image](https://github.com/user-attachments/assets/651ab6ec-ad84-4802-841e-2d7122ea992a)
+
+Enrrutamiento 
+![image](https://github.com/user-attachments/assets/0a0cc152-c1f6-41e4-91b4-638c84f8044e)
+![image](https://github.com/user-attachments/assets/b1b6c6ee-a5cb-4b89-bbf7-56cc9645a6f7)
+
+Pings:
+
+![image](https://github.com/user-attachments/assets/c6490067-e673-4d15-96aa-05991d6bac8d)
+
+###  ISP_NET (IPv4, OSPFv2)
+
+Interfaces:
+![image](https://github.com/user-attachments/assets/5b10a88f-a146-49d0-9029-a9add52b18a9)
+
+Enrrutamiento:
+![image](https://github.com/user-attachments/assets/398d0fe5-a4db-4e16-a57c-35752b3edc47)
+
+Pings:
+
+![image](https://github.com/user-attachments/assets/a7748529-346d-4073-911c-3ca63aafd13b)
+
+### ISP_FL (IPv4, EIGRP, OSPFv2)
+
+interfaces:
+![image](https://github.com/user-attachments/assets/b6aa46cd-45bd-44b4-a3fa-869252588930)
+
+Enrrutamiento:
+![image](https://github.com/user-attachments/assets/1cda1c1f-fbe4-49fa-ac66-72a4bd79df38)
+
+Pings:
+
+![image](https://github.com/user-attachments/assets/c3f2b8ec-ecdd-409c-9c2d-9d1972df5f06)
+
+### ISP_ESP (IPv4, OSPFv2)
+
+Interfaces: 
+![image](https://github.com/user-attachments/assets/b1538339-2ea8-49fe-8b06-b39c29e1c590)
+
+Enrrutamiento:
+![image](https://github.com/user-attachments/assets/cda8ab74-88e9-4b96-b6fa-fdcea904b61a)
+
+Pings:
+![image](https://github.com/user-attachments/assets/d119b0ef-0a1f-4ee1-bd48-d1207bacc391)
 
 #### 7. Tracker App
 
