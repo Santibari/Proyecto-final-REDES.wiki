@@ -411,11 +411,36 @@ Sw1_Intranet
 #### 7. Tracker App
 
 ### 4. Resultados y Análisis 
-¿Cuántas subredes necesitas?
-¿Qué dispositivos/interfaces son parte de una subred dada?
-¿Cuántos dispositivos/hosts requiere la subred?
-¿Qué partes de tu red usan direcciones privadas y cuáles usan públicas?
- configuración de los servicios de red requeridos
+#### ¿Cuántas subredes se necesitan?
+Se necesitan al menos **10 subredes**, distribuidas entre Intranet Bogotá, DMZ y la Intranet Madrid. Cada VLAN tiene su propia subred /64, además de una para la DMZ y una de trunking en Madrid.
+
+#### ¿Cuántos dispositivos/hosts necesita cada subred?
+- VLAN 10 (Bogotá - Guest): 2 PCs
+- VLAN 30 (Bogotá - Internos): 2 PCs
+- VLAN 50 (Bogotá - Servidores/Impresoras): 2 impresoras
+- VLAN 90 (Bogotá - Trunk/Admin): enlaces de gestión
+- DMZ: 3 servidores (DNS, Web, Tracker)
+- VLAN 20 (Madrid - Guest): 2 PCs
+- VLAN 40 (Madrid - Internos): 2 PCs
+- VLAN 60 (Madrid - Impresoras): 2 impresoras
+- VLAN 100 (Madrid - Trunk): enlaces de gestión
+
+#### ¿Qué partes de la red usan direcciones privadas y cuáles públicas?
+- En IPv6, todas las direcciones asignadas son **globales (públicas)** con prefijos `2001:`.
+- No se utiliza direccionamiento privado como en IPv4 (NAT no es necesario en IPv6).
+
+#### ¿Cómo se asignarán las direcciones a dispositivos/interfaz?
+
+| Zona               | Método de asignación  | Detalles                                                    |
+|--------------------|------------------------|-------------------------------------------------------------|
+| PCs Bogotá         | DHCPv6 Stateful        | Asignadas desde Router0 por pool por VLAN                   |
+| Impresoras Bogotá  | DHCPv6 Stateful        | Asignadas automáticamente desde Router0                     |
+| Servidores en DMZ  | Manual                 | Configuradas estáticamente por el administrador             |
+| Switches/Trunks    | Manual (estáticas)     | Para gestión y enlaces de distribución                      |
+| PCs Madrid         | DHCPv6 Stateful        | Desde R2_ESP con pools para VLAN 20 y 40                    |
+| Impresoras Madrid  | DHCPv6 Stateful        | Desde R2_ESP para VLAN 60                                   |
+| Enlaces Trunk MAD  | Estáticas              | Asignadas manualmente entre R2_ESP y MLS/Switches          |
+
 Flujo de datos y comunicación
 El flujo bidireccional de datos
 Flujo bidireccional de mensajes SNMP
