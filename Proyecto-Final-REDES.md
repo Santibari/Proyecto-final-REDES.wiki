@@ -705,7 +705,188 @@ Enrrutamiento:
 Pings:
 ![image](https://github.com/user-attachments/assets/d119b0ef-0a1f-4ee1-bd48-d1207bacc391)
 
-#### 7. Tracker App
+### 7. Tracker App
+
+##### Solución "Tracker App" – Seguimiento Remoto de Empleados
+
+##### Descripción General
+
+La solución Tracker App forma parte del sistema de localización y monitoreo remoto de empleados dentro del edificio corporativo. Se basa en el uso de comunicaciones Bluetooth (BLE) y sockets TCP para transportar mensajes de ubicación y actividad entre dispositivos distribuidos en distintas zonas de la red.
+
+Este sistema permite a personal de seguridad o recursos humanos observar en tiempo real la posición de los empleados, así como generar alertas en caso de actividad física anormal o presencia en zonas restringidas.
+
+#### Componentes Involucrados
+
+| Dispositivo | Rol | Descripción |
+|-------------|-----|-------------|
+| PC4 (Intranet BOG) | Tracker App | Captura datos vía Bluetooth del beacon simulado del empleado y los envía al servidor en la DMZ vía TCP. |
+| Tracker Server (DMZ) | Relay | Recibe los datos de PC4, los almacena temporalmente y los reenvía a PC7 en Intranet MAD vía TCP. |
+| PC7 (Intranet MAD) | Tracker Dashboard | Recibe los datos reenviados por el servidor, mostrando en tiempo real la información recibida. |
+
+#### Flujo de Datos
+
+1. PC4 escucha una señal BLE proveniente del beacon del empleado.
+2. Cuando se detecta un mensaje, PC4 lo envía al Tracker Server usando TCP (puerto 1234).
+3. El Tracker Server, actuando como intermediario, reenvía el mensaje a PC7 (puerto 1235), el cual actúa como el Dashboard.
+4. PC7 recibe el mensaje, lo imprime y puede generar una alerta o realizar una acción adicional.
+
+#### Funcionalidad por Componente
+
+#### PC4 – Tracker App (Bluetooth + TCP Client)
+
+- Escucha continuamente el beacon BLE del empleado.
+- Formatea el mensaje con MAC de origen y servicio detectado.
+- Si la conexión TCP con el servidor está activa, envía el mensaje.
+- Si no hay conexión, lo guarda en un buffer temporal.
+
+**Código fuente (PC4):**
+```python
+from bluetooth import *
+from tcp import *
+from time import *
+
+serverIP = "2001:1200:FC13::2"   # IP del Tracker Server
+serverPort = 1234
+dstService = "{00000000-0000-0000-0000-000000000001}"
+
+client = TCPClient()
+buffer = []
+
+def onBluetoothReceive(srcMac, srcService, dstMac, dstService, data):
+	msg = "From " + srcMac + " @ " + srcService + ": " + data
+	print(msg)
+	if client.connected():
+		client.send(msg)
+	else:
+		print("TCP no conectado, almacenando...")
+		buffer.append(msg)
+
+def onTCPConnectionChange(state):
+	print("Conexion a " + client.remoteIP() + " estado: " + str(state))
+	if state == 1:
+		for msg in buffer:
+			client.send(msg)
+		buffer[:] = []
+
+def onTCPReceive(data):
+	print("Respuesta del servidor: " + data)
+
+def main():
+	service = BluetoothService()
+	service.onReceive(onBluetoothReceive)
+	service.start(dstService)
+
+	client.onConnectionChange(onTCPConnectionChange)
+	client.onReceive(onTCPReceive)
+	print(client.connect(serverIP, serverPort))
+
+	while True:
+		sleep(1)
+
+if __name__ == "__main__":
+	main()
+
+#### Tracker Server – Relay (TCP Server + TCP Client)
+Escucha en el puerto 1234 para recibir conexiones de PC4.
+
+- Intenta conectarse al Dashboard (PC7) en la IP y puerto definidos.
+
+- Si PC7 está conectado, reenvía el mensaje inmediatamente.
+
+- Si no, guarda el mensaje en un buffer hasta que PC7 se conecte.
+
+#### Código fuente (Tracker Server):
+
+from tcp import *
+from time import *
+
+relay_port = 1234
+destination_ip = "2001:1200:FB23::3"   # IP de PC7 (Dashboard)
+destination_port = 1235
+
+server = TCPServer()
+client_to_dashboard = TCPClient()
+buffer = []
+
+def onConnectionToDashboard(state):
+    print("Conexion a Dashboard:", state)
+    if state == 1:
+        print("Dashboard conectado, reenviando mensajes...")
+        for msg in buffer:
+            client_to_dashboard.send(msg)
+        buffer[:] = []
+
+def onReceiveFromDashboard(data):
+    print("Dashboard respondio:", data)
+
+def onNewClientConnected(pc4_socket):
+    def onReceive(data):
+        print("Mensaje recibido de PC4:", data)
+        if client_to_dashboard.connected():
+            client_to_dashboard.send(data)
+            print("Mensaje reenviado a PC7")
+        else:
+            print("PC7 no conectado, almacenando mensaje...")
+            buffer.append(data)
+
+    def onConnectionChange(state):
+        print("Estado de conexion con PC4:", state)
+
+    pc4_socket.onReceive(onReceive)
+    pc4_socket.onConnectionChange(onConnectionChange)
+
+def main():
+    server.onNewClient(onNewClientConnected)
+    print("Tracker Server escuchando en puerto", relay_port)
+    server.listen(relay_port)
+
+    client_to_dashboard.onConnectionChange(onConnectionToDashboard)
+    client_to_dashboard.onReceive(onReceiveFromDashboard)
+    print("Conectando a Dashboard en", destination_ip)
+    client_to_dashboard.connect(destination_ip, destination_port)
+
+    while True:
+        sleep(1)
+
+if __name__ == "__main__":
+    main()
+
+#### PC7 – Tracker Dashboard (TCP Server)
+- Escucha conexiones TCP entrantes en el puerto 1235.
+
+- Cuando recibe un mensaje, lo muestra en consola.
+
+- Opcionalmente puede enviar una respuesta de confirmación.
+
+#### Código fuente (PC7):
+
+from tcp import *
+from time import *
+
+port = 1235
+server = TCPServer()
+
+def onTCPNewClient(client):
+	def onTCPConnectionChange(type):
+		print("Conexión con " + client.remoteIP() + " estado: " + str(type))
+
+	def onTCPReceive(data):
+		print("Dato recibido: " + data)
+
+	client.onConnectionChange(onTCPConnectionChange)
+	client.onReceive(onTCPReceive)
+
+def main():
+	server.onNewClient(onTCPNewClient)
+	print("Dashboard escuchando en puerto", port)
+	server.listen(port)
+
+	while True:
+		sleep(3600)
+
+if __name__ == "__main__":
+	main()
+
 
 ## 4. Resultados y Análisis 
 #### ¿Cuántas subredes se necesitan?
