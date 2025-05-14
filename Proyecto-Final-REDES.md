@@ -161,19 +161,61 @@ Se partió del análisis de requerimientos para una red empresarial distribuida 
 
 Se eligió una topología jerárquica en estrella, con switches de acceso, distribución y multilayer, así como routers de borde que realizan funciones de enrutamiento, ACL y encapsulamiento.
 
-#### 2. Plan de direccionamiento
+#### 2. Plan de direccionamiento, Subneteo y asignación por VLAN
 
-#### 3. Subneteo y asignación por VLAN
+#### 2.1 Direccionamiento IPv6
 
-#### 4. Configuración Intranet BOG
+##### Elección del prefijo /48 por zona
 
-#### 5. Configuración Intranet MAD
+En IPv6, la asignación de direcciones sigue las recomendaciones del [RFC 4291](https://datatracker.ietf.org/doc/html/rfc4291) y el plan de direccionamiento jerárquico definido por IANA. Se eligió un prefijo /48 para cada zona principal de la topología (Bogotá, Madrid y la DMZ) por las siguientes razones:
 
-#### 6. Configuración IDMZ
+- **Flexibilidad**: Un /48 ofrece 65,536 subredes /64 (2¹⁶), permitiendo crecimiento futuro sin necesidad de rediseñar la topología.
+- **Compatibilidad con SLAAC**: El protocolo *Stateless Address Autoconfiguration (SLAAC)* y DHCPv6 requieren que las subredes tengan exactamente /64 para funcionar correctamente.
+- **Separación lógica y administrativa**: Asignar un /48 por zona facilita la gestión, segmentación y seguridad del tráfico por sede.
+- **Estándar en empresas**: En escenarios empresariales o ISP, se recomienda:
+  - /48 por sitio
+  - /56 para usuarios grandes
+  - /64 para enlaces o dispositivos residenciales
 
-#### 7. Configuración Internet
+---
 
-#### 8. Tracker App
+##### Prefijos utilizados
+
+| Zona     | Prefijo asignado          | Justificación técnica                                                                 |
+|----------|---------------------------|----------------------------------------------------------------------------------------|
+| Bogotá   | `2001:1200:FA13::/48`     | Asignado a todas las VLANs de la sede Bogotá                                          |
+| DMZ      | `2001:1200:FC13::/48`     | Espacio reservado exclusivamente para los servidores públicos (Web, DNS, Tracker)     |
+| Madrid   | `2001:1200:FB23::/48`     | Direccionamiento completo de VLANs internas en la sede Madrid                         |
+| Trunk Madrid | `2001:1200:FD23::/64` | Subred específica para los enlaces de trunking entre el router R2_ESP y el MLS        |
+
+---
+
+##### Subneteo dentro del /48 → Asignación de /64 por VLAN
+
+Una vez reservado un /48 por zona, cada VLAN se asigna a una subred única de /64, cumpliendo con:
+
+- **[RFC 7421](https://datatracker.ietf.org/doc/html/rfc7421)**: Justifica el uso obligatorio de /64 en enlaces con SLAAC, ND, y otras funciones automáticas.
+- **Simplicidad operativa**: Cada VLAN tiene espacio para `2⁶⁴` direcciones, más que suficiente, eliminando la necesidad de cálculos complejos como en IPv4.
+
+#### Bogotá: `2001:1200:FA13::/48`
+
+| VLAN     | Subred /64                    | Uso                                      |
+|----------|-------------------------------|------------------------------------------|
+| VLAN 10  | `2001:1200:FA13:10::/64`      | Invitados – PC0 y PC2                    |
+| VLAN 30  | `2001:1200:FA13:30::/64`      | Usuarios internos – PC1, PC3, PC4        |
+| VLAN 50  | `2001:1200:FA13:50::/64`      | Servidores internos – DHCP, impresoras   |
+| VLAN 90  | `2001:1200:FA13:90::/64`      | VLAN nativa / Trunk y gestión            |
+
+
+#### 3. Configuración Intranet BOG
+
+#### 4. Configuración Intranet MAD
+
+#### 5. Configuración IDMZ
+
+#### 6. Configuración Internet
+
+#### 7. Tracker App
 
 ### 4. Resultados y Análisis 
 ¿Cuántas subredes necesitas?
