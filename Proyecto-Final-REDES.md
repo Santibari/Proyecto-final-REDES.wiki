@@ -502,7 +502,50 @@ Se asignaron direcciones adicionales para servicios:
 Este diseño garantiza la escalabilidad, seguridad y segmentación lógica de la Intranet Madrid.
 
 
-#### 5. Configuración IDMZ
+#### 5. Configuración DMZ
+
+## Zona Desmilitarizada (DMZ) – Verificación y Funcionamiento
+
+### Descripción general
+En este proyecto, la DMZ aloja tres servidores clave:
+
+- **DNS Server** (`2001:1200:FC13:1::2`) – Resuelve nombres de dominio para los clientes internos.
+- **Web Server** (`2001:1200:FC13:1::3`) – Hospeda la página `sagacrestudiantes.net`.
+- **Tracker Server** (`2001:1200:FC13:1::5`) – Recibe información desde la aplicación IoT de localización.
+
+La DMZ está conectada al router principal mediante la interfaz `Fa0/0` y conmutada por el switch `SW_DMZ`.
+
+![image](https://github.com/user-attachments/assets/e968116f-a4d3-4be3-9e05-19869c1bc4d2)
+
+
+---
+
+###  Comprobaciones funcionales de la DMZ
+
+####  1. Conectividad IPv6 entre zonas
+Ejecutar desde PCs internos: 
+
+ping 2001:1200:FC13:1::2  #DNS
+
+![image](https://github.com/user-attachments/assets/1a306faa-d687-4f97-a7e4-076f4bbe1cc9)
+
+ping 2001:1200:FC13:1::3  # Web
+
+![image](https://github.com/user-attachments/assets/ecbb554e-75db-43e8-856b-098079965049)
+
+#### 2.Prueba Servicio DNS
+
+![image](https://github.com/user-attachments/assets/1c9da3be-cd2a-4417-a191-5dcd6c4ccbc9)
+
+![image](https://github.com/user-attachments/assets/4a73cda4-c3c3-4fff-b69d-a1d50aac1fda)
+
+#### 3. Prueba WebService http y https 
+![image](https://github.com/user-attachments/assets/fe8f9e58-59d9-4a9e-aa38-2058306ca920)
+
+
+
+
+
 
 #### 6. Configuración Internet
 
