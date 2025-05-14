@@ -60,9 +60,9 @@ En esta topología se garantiza que ningún dispositivo de acceso (PCs, impresor
 
 ### 2. División funcional de la topología por zonas 
 
-![image](https://github.com/user-attachments/assets/5d7508c4-22c1-4ecf-b911-33d9dba41225)
+A continuación se detalla la topología lógica y funcional de la red, dividida por zonas mostrada en la imagen:
 
-A continuación se detalla la topología lógica y funcional de la red, dividida por zonas:
+![image](https://github.com/user-attachments/assets/5d7508c4-22c1-4ecf-b911-33d9dba41225)
 
 ### 🔵 Zona Azul – Intranet Bogotá (IPv6)
 Esta zona representa la red interna local de la sede Bogotá. Está completamente direccionada bajo IPv6 (2001:1200:FA13::/48) y segmentada mediante VLANs para separar roles de usuario y servicios:
