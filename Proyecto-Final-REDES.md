@@ -24,25 +24,46 @@ Objetivos:
 
 ## Topología De La RED
 
-![image](https://github.com/user-attachments/assets/5d7508c4-22c1-4ecf-b911-33d9dba41225)
+### 1. Cableado estructurado y consideraciones físicas
+
+Para garantizar una red organizada, segura y eficiente, se adoptó un esquema de cableado estructurado siguiendo las mejores prácticas de diseño físico. Este enfoque facilita el mantenimiento, escalabilidad y localización rápida de fallas.
+
+Se utilizó un Gabinete Wall Mount de 8 unidades (U) como punto central de interconexión en cada zona local. Este tipo de gabinete es adecuado para entornos pequeños o medianos, como laboratorios o salas de telecomunicaciones de nivel intermedio, ya que permite:
+
+- Acomodar Switches de acceso.
+
+- Montar Patch Panels de 24 o más puertos.
+
+- Gestionar el ordenado ingreso de cables provenientes de las salidas de usuario (Faceplates o cajas de red).
+
+La elección del **Wall Mount 8** se basó en su diseño compacto y su capacidad para centralizar múltiples enlaces horizontales, manteniendo la ventilación y accesibilidad adecuadas.
+
+### Conexión con Patch Panels
+
+Desde los puntos de red en la pared (salidas **RJ-45** instaladas en puestos de trabajo, laboratorios o zonas de impresión), se tienden **cables horizontales UTP categoría 6** hasta el **Patch Panel** dentro del Wall Mount.
+
+- Estos cables se conectan en el Patch Panel siguiendo el estándar de colores **TIA/EIA-568B**.
+- A partir del Patch Panel, se utilizan **patch cords cortos** para interconectar con los puertos del switch correspondiente.
+
+### Reglas del Cableado Estructurado Aplicadas
+
+Distancia máxima del canal (100 metros)
+
+El estándar **TIA/EIA** establece una longitud máxima de **100 metros por canal de red estructurado**:
+- **90 metros** de cable horizontal (desde el patch panel al conector de usuario).
+- **2 patch cords** de hasta **5 metros** cada uno (uno en el gabinete y otro en el puesto de trabajo).
+
+En esta topología se garantiza que ningún dispositivo de acceso (PCs, impresoras, servidores locales) supere esta distancia desde el switch correspondiente dando una excepción a la intranet mad porque se encuentra en otro país y los planos no nos permitieron cumplir con las reglas del cableado en esta intranet.
+
 ![Captura de pantalla 2025-05-13 214157](https://github.com/user-attachments/assets/f69c7c66-c339-4b6e-8733-5a7afc0bf397)
 ![Captura de pantalla 2025-05-13 214211](https://github.com/user-attachments/assets/1889b9d9-a463-484f-816e-c7acab228b95)
 
+### 2. División funcional de la topología por zonas 
+
+![image](https://github.com/user-attachments/assets/5d7508c4-22c1-4ecf-b911-33d9dba41225)
 
 
-### Routers De la red
-- IP ddress Space Internet 86.106.80.0/24
-- `ISP_NET` 
-- `ISP_BOG`
-- `ISP_FL`
-- `ISP_ESP`
 
-### Routers Frontera
-
-- `R1_BOG`
--  R1_BOG 2001:1200:FC13::/48
-- `R2_ESP` 
--  R2_ESP 2001:1200"FD23::/48 
 
 ## Protocolos Configurados
 
