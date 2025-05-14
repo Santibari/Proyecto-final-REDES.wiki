@@ -794,9 +794,11 @@ Escucha en el puerto 1234 para recibir conexiones de PC4.
 - Si PC7 está conectado, reenvía el mensaje inmediatamente.
 
 - Si no, guarda el mensaje en un buffer hasta que PC7 se conecte.
+```
 
 #### Código fuente (Tracker Server):
 
+```python
 from tcp import *
 from time import *
 
@@ -850,6 +852,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+```
 
 #### PC7 – Tracker Dashboard (TCP Server)
 - Escucha conexiones TCP entrantes en el puerto 1235.
@@ -860,6 +863,7 @@ if __name__ == "__main__":
 
 #### Código fuente (PC7):
 
+```python
 from tcp import *
 from time import *
 
@@ -886,7 +890,7 @@ def main():
 
 if __name__ == "__main__":
 	main()
-
+```
 
 ## 4. Resultados y Análisis 
 #### ¿Cuántas subredes se necesitan?
