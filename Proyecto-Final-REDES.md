@@ -64,56 +64,40 @@ En esta topología se garantiza que ningún dispositivo de acceso (PCs, impresor
 
 A continuación se detalla la topología lógica y funcional de la red, dividida por zonas:
 
-Zona Azul – Intranet Bogotá (IPv6)
-Red interna segmentada mediante VLANs, con servicios de red locales y conectividad IPv6. Utiliza switches de acceso (SW1, SW2, SW3) y un servidor DHCPv6.
+### Zona Azul – Intranet Bogotá (IPv6)
+Esta zona representa la red interna local de la sede Bogotá. Está completamente direccionada bajo IPv6 (2001:1200:FA13::/48) y segmentada mediante VLANs para separar roles de usuario y servicios:
 
-VLAN 10 (Guest): PCs PC0 y PC2.
+#### Segmentación por VLAN:
+- VLAN 10 (Guest): PCs PC0 y PC2. Son dispositivos de visitantes o invitados. Solo tienen acceso limitado a servicios básicos, como navegación HTTP hacia el servidor Web (bloqueados para HTTPS).
 
-VLAN 30 (Internal): PCs PC1, PC3, PC4 (Tracker App).
+- VLAN 30 (Internal): PCs PC1, PC3 y PC4. Están asociados a usuarios internos con acceso autorizado a servicios internos, servidores, y tráfico seguro (HTTPS).
 
-VLAN 50 (Servidor e impresoras): DHCP Server, Printer0 y Printer1.
+- VLAN 50 (Servidor e impresoras): Contiene el servidor DHCPv6 y las impresoras Printer0 y Printer1.
 
-VLAN 90: VLAN nativa para enlaces troncales.
+- VLAN 90: VLAN nativa utilizada en enlaces troncales para el transporte de múltiples VLANs entre switches.
 
-Servicios clave:
+### Servicios y componentes:
+- Servidor DHCPv6 (Server-PT):
 
-DHCPv6.
+   - Asigna direcciones IPv6 a los equipos conectados de forma automática.
 
-Aplicación Tracker App (PC4).
+   - Configurado para dar soporte a las VLANs 10, 30 y 50 mediante pools segmentados.
 
-Comunicación con el Beacon BLE simulado (IoT0).
+   - Permite una administración centralizada y eficiente del direccionamiento.
 
-Zona Azul Claro – DMZ (IPv6)
-Segmento perimetral que aloja servicios expuestos para ambas intranets.
+- Aplicación Tracker App (PC4):
 
-Web Server: página web personalizada accesible por HTTPS.
+   - Detecta la señal simulada de un Beacon IoT a través de Bluetooth.
 
-DNS Server: administra el dominio interno del proyecto.
+   - El beacon transmite cada segundo un paquete con el ID del dispositivo, posición (X, Y) simulada dentro del rango de 0 a 100 metros y un estado de actividad (reposo, movimiento o alta actividad).
 
-Tracker Server: recibe paquetes desde la Tracker App y reenvía hacia Tracker Dashboard.
+   - Estos datos son enviados mediante un socket TCP al Tracker Server en la DMZ para su procesamiento y redirección.
 
-Todos estos servidores están conectados a través de un switch local (SW_DMZ) y direccionados bajo el prefijo 2001:1200:FC13::/48.
+- Beacon IoT0:
 
-Zona Amarilla – Backbone de Internet (IPv4)
-Red troncal entre sedes, implementada sobre IPv4. Utiliza routers intermedios (ISP_NET, ISP_BOG, ISP_FL, ISP_ESP) conectados mediante enlaces seriales.
+   - Dispositivo simulado que representa un beacon BLE (Bluetooth Low Energy).
 
-Enrutamiento con OSPFv2 y EIGRP.
+   - Emite datos de identificación y localización que la Tracker App recoge constantemente.
 
-Segmento que permite comunicación segura entre R1_BOG y R2_ESP.
-
-Usa el espacio de direccionamiento público 98.108.80.0/24.
-
-Zona Morada – Intranet Madrid (IPv6)
-Red segmentada con VLANs gestionadas por un Multilayer Switch, que permite enrutamiento inter-VLAN sin necesidad de routers adicionales.
-
-VLAN 20 (Guest): PCs PC5 y PC8.
-
-VLAN 40 (Internal): PCs PC6 y PC7.
-
-VLAN 60 (Server, Printer): Printer2 y Printer3.
-
-VLAN 100: VLAN nativa.
-
-PC7 ejecuta el Tracker Dashboard, que visualiza la ubicación de los empleados y detecta comportamientos anómalos a partir de los datos recibidos vía socket TCP desde el Tracker Server.
-
+   - Representa un sistema de monitoreo en tiempo real para ubicación de personas dentro del edificio.
 
