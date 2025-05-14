@@ -403,6 +403,93 @@ Sw1_Intranet
 
 
 #### 4. Configuración Intranet MAD
+### Dirección y Segmentación de Red
+
+Para cumplir con los requerimientos del proyecto, se utilizó direccionamiento **IPv6** bajo el prefijo `2001:1200:FB23::/48`, el cual fue segmentado en subredes `/64`, una por cada **VLAN** de la Intranet Madrid (MAD). Esta segmentación permite separar el tráfico de cada grupo de usuarios, mejorar la organización y facilitar la aplicación de políticas de red como las **ACL**. Cada VLAN cuenta con una **puerta de enlace** definida, que corresponde a la IP configurada en el router en cada subinterfaz.
+
+### Tabla de VLANs, Subredes y Gateways
+
+| VLAN | Subred                          | Gateway                           |
+|------|----------------------------------|------------------------------------|
+| 20   | 2001:1200:FB23:20::/64          | 2001:1200:FB23:20::1               |
+| 40   | 2001:1200:FB23:40::/64          | 2001:1200:FB23:40::1               |
+| 60   | 2001:1200:FB23:60::/64          | 2001:1200:FB23:60::1               |
+| Trunk| 2001:1200:FD23::/64             | 2001:1200:FD23::1 (MLS) / ::2 (R2_ESP) |
+
+Se asignaron direcciones adicionales para servicios:
+
+- **DNS Server**: `2001:1200:FC13:1::2`
+- **Web Server**: `2001:1200:FC13:1::3`
+
+### Servicios y Protocolos Configurados
+
+- **DHCPv6**: Configurado en el router con pools separados por VLAN. Se utilizó el flag `other-config-flag` para activar configuración mediante **DHCPv6 stateful** sin requerir SLAAC.
+- **Enrutamiento inter-VLAN**: Implementado en el router `R2_ESP` mediante subinterfaces con encapsulación dot1Q. Cada subinterfaz posee una dirección IPv6 de su VLAN correspondiente.
+- **STP (Spanning Tree Protocol)**: Activado para prevenir bucles. `SW5_Intranet` configurado con prioridad `4096` como **bridge raíz**. No se detectaron puertos bloqueados.
+- **ACL IPv6**: Definida en el router para controlar acceso al servidor web:
+  - VLAN 20 (Guest): acceso solo por **HTTP (puerto 80)**.
+  - VLAN 40 y 60: acceso permitido por **HTTPS (puerto 443)**.
+
+### Verificación de Configuraciones
+
+#### Router R2_ESP
+- `show ipv6 interface brief`
+
+![image](https://github.com/user-attachments/assets/22a45516-f25d-4034-af9d-6eeb3ac225ce)
+
+
+- `show running-config`
+
+![image](https://github.com/user-attachments/assets/044f0376-d087-433b-a8a6-1d41153344fd)
+![image](https://github.com/user-attachments/assets/3bf7b2fa-e508-43a3-9bc3-dfac04de7ccd)
+![image](https://github.com/user-attachments/assets/1d286868-ef06-4ee0-8890-c0ee3d3803fd)
+![image](https://github.com/user-attachments/assets/c47bb06e-1774-402e-a131-f8986e2f75dc)
+
+- `show ipv6 dhcp pool`
+
+![image](https://github.com/user-attachments/assets/48e7e249-abe3-4136-9d8f-8ab5d05f382b)
+
+- `show access-lists`
+
+![image](https://github.com/user-attachments/assets/2c233f81-c50e-4cc4-a282-4483dcbab7b5)
+
+#### Multilayer Switch (MLS)
+- `show interfaces trunk`
+- `show vlan brief`
+- `show running-config`
+
+#### SW4_Intranet / SW5_Intranet
+- `show vlan brief`
+- `show spanning-tree`
+- `show interfaces trunk`
+- `show running-config`
+
+### Comprobaciones y Pruebas Realizadas
+
+- **Asignación automática**: Hosts en VLANs 20, 40 y 60 obtuvieron correctamente direcciones IPv6 desde los pools DHCPv6. DNS y nombre de dominio verificados.
+
+![image](https://github.com/user-attachments/assets/c12ace44-a7ff-4e90-8fbd-96839226bdc1)
+
+- **Enrutamiento inter-VLAN**: Comunicación entre dispositivos de distintas VLANs (PC5 a Printer3) fue exitosa.
+
+![image](https://github.com/user-attachments/assets/ab2e20c9-1297-4eea-b21a-a5371d98323e)
+
+- **Prueba de ACL**:
+  - Desde VLAN 20: acceso permitido por HTTP, bloqueado por HTTPS.
+  - Desde VLAN 40 y 60: acceso por HTTPS permitido.
+
+
+
+- **Estabilidad STP**: `SW5` fue correctamente establecido como bridge raíz. Todos los puertos en estado **forwarding**, En este caso no actua devido a que no hay un bluque que ocurra en este.
+
+![image](https://github.com/user-attachments/assets/3a181da6-dcc8-4d29-b1b1-c6f91af22c43)
+
+- **Verificación de trunking**: Confirmado que los enlaces entre switches y hacia el router operan como **trunk**, con VLAN nativa 100 y todas las VLANs permitidas.
+
+---
+
+Este diseño garantiza la escalabilidad, seguridad y segmentación lógica de la Intranet Madrid.
+
 
 #### 5. Configuración IDMZ
 
