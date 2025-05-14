@@ -973,7 +973,7 @@ Aplicación de la ACL en interfaces de acceso
 ```bash
 interface FastEthernet0/x
  ipv6 traffic-filter BLOCK_SNMP in
-`
+```
 
 ## 5. Retos Presentados 
 
