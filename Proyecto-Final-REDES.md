@@ -349,12 +349,12 @@ Cada subred /30 incrementa de 4 en 4:
 ---
 
 #####  Pruebas de Funcionamiento
-###### 1. Asignación por DHCPv6
+##### 1. Asignación por DHCPv6
 
 A continuación se visualizan las direcciones asignadas a todos los dispositivos:
 ![image](https://github.com/user-attachments/assets/c6698200-a7d5-489f-aa45-306e35327739)
 
-###### 2. Ping por VLAN
+##### 2. Ping por VLAN
 
 Desde el PC0:
 
@@ -364,8 +364,20 @@ Desde el PC1:
 
 ![image](https://github.com/user-attachments/assets/ff856b14-419b-4463-94e7-20ee48725643)
 
-### 3. Resolución DNS
+##### 3. Resolución DNS
 ![image](https://github.com/user-attachments/assets/e09cc840-edf6-46b9-a6c7-60893092342c)
+
+##### 4. Pruebas HTTP y HTTPS
+
+Desde el PC1: 
+
+![image](https://github.com/user-attachments/assets/04f8c141-fc41-4841-bf41-dc9f43fd7b66)
+
+
+Desde el PC2:
+
+![image](https://github.com/user-attachments/assets/f89f7431-eb4c-400a-808b-6636b0a2f946)
+
 
 #### 4. Configuración Intranet MAD
 
