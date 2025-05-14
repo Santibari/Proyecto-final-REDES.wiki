@@ -24,7 +24,7 @@ Objetivos:
 
 ## Topología De La RED
 
-![Captura de pantalla 2025-05-13 214145](https://github.com/user-attachments/assets/3f23f451-83ac-485c-85de-a01b14152805)
+![image](https://github.com/user-attachments/assets/5d7508c4-22c1-4ecf-b911-33d9dba41225)
 ![Captura de pantalla 2025-05-13 214157](https://github.com/user-attachments/assets/f69c7c66-c339-4b6e-8733-5a7afc0bf397)
 ![Captura de pantalla 2025-05-13 214211](https://github.com/user-attachments/assets/1889b9d9-a463-484f-816e-c7acab228b95)
 
