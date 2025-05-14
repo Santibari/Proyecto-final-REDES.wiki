@@ -352,6 +352,7 @@ Cada subred /30 incrementa de 4 en 4:
 ##### 1. Asignación por DHCPv6
 
 A continuación se visualizan las direcciones asignadas a todos los dispositivos:
+
 ![image](https://github.com/user-attachments/assets/c6698200-a7d5-489f-aa45-306e35327739)
 
 ##### 2. Ping por VLAN
@@ -365,6 +366,7 @@ Desde el PC2:
 ![image](https://github.com/user-attachments/assets/ff856b14-419b-4463-94e7-20ee48725643)
 
 ##### 3. Resolución DNS
+
 ![image](https://github.com/user-attachments/assets/e09cc840-edf6-46b9-a6c7-60893092342c)
 
 ##### 4. Pruebas HTTP y HTTPS por ACLs
@@ -381,6 +383,7 @@ Desde el PC2:
 ##### 5. Pruebas Vlans configuradas
 
 SW1_Intranet
+
 ![image](https://github.com/user-attachments/assets/fd3af5d5-2921-41dc-aa5d-7d14d3e52ba6)
 
 SW2_Intranet
