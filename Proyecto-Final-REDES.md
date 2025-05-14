@@ -412,16 +412,3 @@ Se necesitan al menos **10 subredes**, distribuidas entre Intranet Bogotá, DMZ 
 | Enlaces Trunk MAD  | Estáticas              | Asignadas manualmente entre R2_ESP y MLS/Switches          |
 
 
-
-
-
-
-
-
-
-
-
-
-
-### ¿Cuántos dispositivos/hosts necesita cada subred?
-### ¿Qué dispositivos/interfaz hacen parte de cada subred?
