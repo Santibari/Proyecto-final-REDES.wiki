@@ -164,3 +164,29 @@ Se eligió una topología jerárquica en estrella, con switches de acceso, distr
 #### 2. Plan de direccionamiento
 
 #### 3. Subneteo y asignación por VLAN
+
+#### 4. Configuración Intranet BOG
+
+#### 5. Configuración Intranet MAD
+
+#### 6. Configuración IDMZ
+
+#### 7. Configuración Internet
+
+#### 8. Tracker App
+
+### 4. Resultados y Análisis 
+¿Cuántas subredes necesitas?
+¿Qué dispositivos/interfaces son parte de una subred dada?
+¿Cuántos dispositivos/hosts requiere la subred?
+¿Qué partes de tu red usan direcciones privadas y cuáles usan públicas?
+ configuración de los servicios de red requeridos
+Flujo de datos y comunicación
+El flujo bidireccional de datos
+Flujo bidireccional de mensajes SNMP
+
+### 5. Restos Presentados 
+
+### 6. Concluciones
+
+### 7. Referencias
