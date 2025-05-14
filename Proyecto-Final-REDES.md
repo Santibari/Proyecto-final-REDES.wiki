@@ -64,7 +64,7 @@ En esta topología se garantiza que ningún dispositivo de acceso (PCs, impresor
 
 A continuación se detalla la topología lógica y funcional de la red, dividida por zonas:
 
-### Zona Azul – Intranet Bogotá (IPv6)
+### 🔵 Zona Azul – Intranet Bogotá (IPv6)
 Esta zona representa la red interna local de la sede Bogotá. Está completamente direccionada bajo IPv6 (2001:1200:FA13::/48) y segmentada mediante VLANs para separar roles de usuario y servicios:
 
 #### Segmentación por VLAN:
@@ -76,7 +76,7 @@ Esta zona representa la red interna local de la sede Bogotá. Está completament
 
 - VLAN 90: VLAN nativa utilizada en enlaces troncales para el transporte de múltiples VLANs entre switches.
 
-### Servicios y componentes:
+#### Servicios y componentes:
 - Servidor DHCPv6 (Server-PT):
 
    - Asigna direcciones IPv6 a los equipos conectados de forma automática.
@@ -101,3 +101,55 @@ Esta zona representa la red interna local de la sede Bogotá. Está completament
 
    - Representa un sistema de monitoreo en tiempo real para ubicación de personas dentro del edificio.
 
+### 🔷 Zona Azul Claro – DMZ (IPv6)
+La DMZ es una zona perimetral que aloja servicios compartidos, accesibles desde múltiples segmentos de red. Utiliza el prefijo 2001:1200:FC13::/48.
+
+#### Componentes y flujo:
+- Web Server: Alojado con dirección IPv6 y dominio gestionado por el DNS interno. Los usuarios internos (VLAN 30 y 40) acceden vía HTTPS (puerto 443). Los invitados (VLAN 10 y 20) solo pueden acceder por HTTP (puerto 80). Los filtros se controlan mediante ACLs en los routers de borde.
+
+- DNS Server: Resuelve los nombres de dominio locales (formato iniciales_nombres.net) para los clientes en ambas intranets. Facilita el acceso transparente a los servicios del Web Server.
+
+- Tracker Server: Es el nodo central del sistema de rastreo. Recibe los datos emitidos por la Tracker App desde PC4 vía socket TCP y los reenvía al Tracker Dashboard (PC7) en la Intranet Madrid. Esto se hace mediante la aplicación Tracker Relay, implementada en el mismo servidor.
+
+- SW_DMZ: Switch de acceso que conecta todos los servidores entre sí y con el router R1_BOG.
+
+#### 🟡 Zona Amarilla – Backbone de Internet (IPv4)
+Esta zona representa la red troncal (intermedia) que conecta las sedes Bogotá y Madrid. Está completamente direccionada en IPv4 (98.108.80.0/24) y simula el entorno de Internet.
+
+Componentes y funciones:
+- Routers ISP_NET, ISP_BOG, ISP_FL, ISP_ESP:
+
+  - Enrutamiento dinámico con OSPFv2 y EIGRP según el segmento.
+
+  - Establecen la conectividad física entre los routers R1_BOG y R2_ESP.
+
+  - Transportan el tráfico IPv6 encapsulado en túneles IPsec sobre IPv4 para asegurar confidencialidad.
+
+#### 🟣 Zona Morada – Intranet Madrid (IPv6)
+Esta zona representa la red interna de la sede Madrid. Usa IPv6 (2001:1200:FB23::/48) y está segmentada por VLANs que se gestionan mediante un Multilayer Switch, que permite el enrutamiento local entre ellas.
+
+- VLANs:
+   - VLAN 20 (Guest): PCs PC5 y PC8 (acceso limitado solo HTTP).
+
+   - VLAN 40 (Internal): PC6 y PC7.
+
+   - VLAN 60 (Printer): Printer2 y Printer3.
+
+   - VLAN 100: VLAN nativa para troncales.
+
+- Componentes y flujo:
+   - PC7 – Tracker Dashboard: Recibe y visualiza en tiempo real los datos enviados por la Tracker App y reenviados por el Tracker Server. Muestra ubicación, estado de actividad, y genera alertas si hay anomalías, como presencia prolongada en zonas restringidas.
+
+   - Multilayer Switch: Permite comunicación entre VLANs sin necesidad de un router externo. Asegura la segmentación y tránsito de paquetes entre usuarios y servicios.
+
+   - Switches SW4 y SW5: Proveen acceso a usuarios y dispositivos. SW5_Intranet está configurado como el switch prioritario en STP.
+
+#### 🔁 Routers fuera de las zonas
+Estos routers se ubican fuera de las zonas locales y gestionan la conexión entre ellas. También aplican políticas de seguridad y encapsulamiento de tráfico.
+
+- R1_BOG:
+ - actúa como punto de enlace entre la Intranet Bogotá, la DMZ y la red troncal implementada sobre IPv4. Una de sus funciones más importantes es la configuración de un túnel IPsec que encapsula tráfico IPv6 en IPv4, garantizando la seguridad de los datos transmitidos entre sedes. Este router también se encarga de aplicar listas de control de acceso (ACLs), que permiten o restringen el acceso a servicios como HTTP y HTTPS de acuerdo con el tipo de usuario (invitado o interno) y la VLAN de origen. Adicionalmente, R1_BOG realiza redistribución de rutas entre los protocolos IPv6 utilizados en las zonas internas y el protocolo IPv4 utilizado en la red intermedia, asegurando que el tráfico pueda ser encaminado correctamente en ambos dominios.
+
+- R2_ESP:
+  - Conecta la Intranet Madrid con la red troncal IPv4 y actúa como nodo terminal del túnel IPsec iniciado en R1_BOG. Este router también se encarga de aplicar ACLs similares para restringir o permitir el tráfico hacia los servicios de la DMZ, especialmente el acceso al servidor web por parte de usuarios internos y externos. Además, R2_ESP funciona como servidor DHCPv6 para los dispositivos de la Intranet Madrid, facilitando la asignación automática de direcciones IPv6 conforme a las VLANs configuradas. Su papel es clave para mantener la segmentación de red, garantizar la seguridad de la comunicación intercedes y facilitar el enrutamiento entre las distintas zonas de la empresa.
+ 
