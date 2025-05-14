@@ -356,18 +356,18 @@ A continuación se visualizan las direcciones asignadas a todos los dispositivos
 
 ##### 2. Ping por VLAN
 
-Desde el PC0:
+Desde el PC1:
 
 ![image](https://github.com/user-attachments/assets/818351b5-bf87-4e9d-957c-d8626f5ab100)
 
-Desde el PC1: 
+Desde el PC2: 
 
 ![image](https://github.com/user-attachments/assets/ff856b14-419b-4463-94e7-20ee48725643)
 
 ##### 3. Resolución DNS
 ![image](https://github.com/user-attachments/assets/e09cc840-edf6-46b9-a6c7-60893092342c)
 
-##### 4. Pruebas HTTP y HTTPS
+##### 4. Pruebas HTTP y HTTPS por ACLs
 
 Desde el PC1: 
 
@@ -377,6 +377,26 @@ Desde el PC1:
 Desde el PC2:
 
 ![image](https://github.com/user-attachments/assets/f89f7431-eb4c-400a-808b-6636b0a2f946)
+
+##### 5. Pruebas Vlans configuradas
+
+SW1_Intranet
+![image](https://github.com/user-attachments/assets/fd3af5d5-2921-41dc-aa5d-7d14d3e52ba6)
+
+SW2_Intranet
+
+![image](https://github.com/user-attachments/assets/05cb1d66-635e-459f-8bb6-fd178506f550)
+
+
+SW3_Intranet
+
+![image](https://github.com/user-attachments/assets/fbb779bc-22f5-4b7b-8ce8-6166555956e8)
+
+##### 6. Prueba Trunk
+
+Sw1_Intranet
+
+![image](https://github.com/user-attachments/assets/b2c6b2ac-84cb-4375-b4c3-eff729e89d4d)
 
 
 #### 4. Configuración Intranet MAD
