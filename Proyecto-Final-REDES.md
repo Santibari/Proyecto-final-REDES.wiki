@@ -455,14 +455,25 @@ Se asignaron direcciones adicionales para servicios:
 
 #### Multilayer Switch (MLS)
 - `show interfaces trunk`
+![image](https://github.com/user-attachments/assets/534e2944-b76d-4d43-bd4a-b1c9eab6d8a5)
 - `show vlan brief`
+![image](https://github.com/user-attachments/assets/99516600-db63-4e0c-872e-523c06e93f30)
 - `show running-config`
+![image](https://github.com/user-attachments/assets/1d326d5a-cdd3-4b3b-90ed-0eac7fa48352)
 
 #### SW4_Intranet / SW5_Intranet
 - `show vlan brief`
+![image](https://github.com/user-attachments/assets/b273e68e-ce9b-4acd-8193-3656f40a5125)
+![image](https://github.com/user-attachments/assets/65b23bc7-ba82-468f-8a24-49a9614d9a11)
 - `show spanning-tree`
+![image](https://github.com/user-attachments/assets/b7aee4e0-4237-4847-8e98-12188f0f60f7)
+![image](https://github.com/user-attachments/assets/84d32f34-d4f4-4aff-85a5-932f3f1fe0da)
 - `show interfaces trunk`
+![image](https://github.com/user-attachments/assets/87a1c46f-d9ff-482d-bff2-26755c16a575)
+![image](https://github.com/user-attachments/assets/9d81d60b-28bf-48d0-9b70-7a3c85397595)
 - `show running-config`
+![image](https://github.com/user-attachments/assets/dc82b2f9-c9fd-4b33-8f28-d5b56916c1f4)
+![image](https://github.com/user-attachments/assets/3375940e-738a-423a-b857-c60962d772cc)
 
 ### Comprobaciones y Pruebas Realizadas
 
