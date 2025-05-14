@@ -154,3 +154,13 @@ Actúa como punto de enlace entre la Intranet Bogotá, la DMZ y la red troncal i
 Conecta la Intranet Madrid con la red troncal IPv4 y actúa como nodo terminal del túnel IPsec iniciado en R1_BOG. Este router también se encarga de aplicar ACLs similares para restringir o permitir el tráfico hacia los servicios de la DMZ, especialmente el acceso al servidor web por parte de usuarios internos y externos. Además, R2_ESP funciona como servidor DHCPv6 para los dispositivos de la Intranet Madrid, facilitando la asignación automática de direcciones IPv6 conforme a las VLANs configuradas. Su papel es clave para mantener la segmentación de red, garantizar la seguridad de la comunicación intercedes y facilitar el enrutamiento entre las distintas zonas de la empresa.
  
 ### 3. Procedimiento y metodología: 
+
+#### 1. Diseño de red y topología
+
+Se partió del análisis de requerimientos para una red empresarial distribuida entre dos sedes: Bogotá y Madrid. Se definieron zonas funcionales (Intranet, DMZ, Internet), segmentadas por VLANs y conectadas mediante una red troncal IPv4 con túneles GRE/IPsec para encapsular tráfico IPv6.
+
+Se eligió una topología jerárquica en estrella, con switches de acceso, distribución y multilayer, así como routers de borde que realizan funciones de enrutamiento, ACL y encapsulamiento.
+
+#### 2. Plan de direccionamiento
+
+#### 3. Subneteo y asignación por VLAN
