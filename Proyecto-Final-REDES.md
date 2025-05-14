@@ -271,19 +271,7 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-##  Tareas Específicas 
-
-| Área          | Tarea Específica |
-|---------------|------------------|
-| **VLANs Bogotá** | Crear:<br>- VLAN 10 (Guest - PC0, PC2)<br>- VLAN 30 (Internal - PC1, PC3)<br>- VLAN 50 (Server, Printer)<br>- VLAN 90 (Native) |
-| **Trunking**      | Configurar enlaces trunk:<br>- Router0 ↔ SW1_Intranet<br>- SW1 ↔ SW2 y SW3 |
-| **Enrutamiento**  | Configurar Router-on-a-Stick en Router0:<br>- Subinterfaces `Fa0/1.10`, `.30`, `.50`, `.90` |
-| **ACLs**          | Permitir:<br>- HTTPS (443) para VLAN 30 y 50<br>- HTTP (80) solo para VLAN 10 |
-| **DHCPv6**        | Configurado en el servidor de la VLAN 50 (modo stateful) |
-| **SNMP**          | Solo VLAN 30 con permisos SNMP |
-| **Bluetooth + TCP** | `PC4 (Tracker App)` detecta beacons y los envía por socket TCP al `Tracker Server` en la DMZ |
-
-##  Tabla de Subneteo IPv6 
+#####  Tabla de Subneteo IPv6 
 
 | Zona / VLAN | Descripción | Prefijo Base IPv6 | Subred /64 sugerida | Dispositivos / Interfaces involucrados |
 |-------------|-------------|-------------------|----------------------|----------------------------------------|
@@ -295,16 +283,14 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-# Plan de Direccionamiento IPv6 
-
-## Prefijos principales
+##### Prefijos principales
 
 - Intranet Bogotá: `2001:1200:FA13::/48`
 - DMZ (Servidores): `2001:1200:FC13:1::/64`
 
 ---
 
-## Direccionamiento del Router (Router0)
+##### Direccionamiento del Router (Router0)
 
 | Interfaz         | VLAN / Zona        | Dirección IPv6                  | Descripción                    |
 |------------------|--------------------|----------------------------------|--------------------------------|
@@ -316,7 +302,7 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-## Direccionamiento de Dispositivos Finales
+##### Direccionamiento de Dispositivos Finales
 
 | Dispositivo       | VLAN / Zona        | IPv6 esperado (`/64`)            | Método    | Observación                    |
 |-------------------|--------------------|----------------------------------|-----------|-------------------------------|
@@ -329,7 +315,7 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-## Pools DHCPv6
+##### Pools DHCPv6
 
 | Pool              | Prefijo IPv6                | Asociado a        |
 |------------------|-----------------------------|-------------------|
@@ -339,7 +325,7 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-## Notas
+##### Notas
 
 - Todas las interfaces del router tienen `ipv6 nd managed-config-flag` para activar DHCPv6 stateful.
 - DNS Server responde a `www.sagacrestudiantes.net` desde la DMZ.
@@ -347,7 +333,7 @@ Cada subred /30 incrementa de 4 en 4:
 - ACLs se aplican en subinterfaces de Router0 para filtrar acceso por VLAN y protocolo.
 
 
-## Protocolos y Servicios Usados
+##### Protocolos y Servicios Usados
 
 | Categoría          | Protocolo / Servicio         | Uso específico |
 |--------------------|------------------------------|----------------|
@@ -362,13 +348,13 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-## Pruebas de Funcionamiento
-### 1. Asignación por DHCPv6
+#####  Pruebas de Funcionamiento
+###### 1. Asignación por DHCPv6
 
 A continuación se visualizan las direcciones asignadas a todos los dispositivos:
 ![image](https://github.com/user-attachments/assets/c6698200-a7d5-489f-aa45-306e35327739)
 
-### 2. Ping por VLAN
+###### 2. Ping por VLAN
 
 Desde el PC0:
 
