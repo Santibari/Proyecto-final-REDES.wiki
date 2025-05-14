@@ -1,6 +1,8 @@
-## Configuración del SPACE INTERNET
+# Proyecto Finaal Redes Lab3
 
-## Topología General del internet
+## Grupo: Santiago Bazzani Roncón, Gabriela Bejarano, Cristian Castañeda
+
+## introducción he objetivos
 
 ### Routers De la red
 - IP ddress Space Internet 86.106.80.0/24
