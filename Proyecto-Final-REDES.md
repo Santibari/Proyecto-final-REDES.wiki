@@ -939,6 +939,8 @@ Flujo de datos y comunicación
 ![image](https://github.com/user-attachments/assets/8a5628ed-a45c-433f-b96d-181a5c417ebc)
 ![image](https://github.com/user-attachments/assets/a84c31de-2a80-40eb-9d3b-57d322a3feb0)
 ![image](https://github.com/user-attachments/assets/11c9435d-46e9-4fe7-a0b5-dce3102ab078)
+![image](https://github.com/user-attachments/assets/6e6f7e34-97eb-454c-afcb-cee6d078c5cc)
+
 
 
 Flujo bidireccional de mensajes SNMP
