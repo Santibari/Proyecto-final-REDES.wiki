@@ -58,7 +58,7 @@ En esta topología se garantiza que ningún dispositivo de acceso (PCs, impresor
 ![Captura de pantalla 2025-05-13 214157](https://github.com/user-attachments/assets/f69c7c66-c339-4b6e-8733-5a7afc0bf397)
 ![Captura de pantalla 2025-05-13 214211](https://github.com/user-attachments/assets/1889b9d9-a463-484f-816e-c7acab228b95)
 
-### 2. División funcional de la topología por zonas 
+## 2. División funcional de la topología por zonas 
 
 A continuación se detalla la topología lógica y funcional de la red, dividida por zonas mostrada en la imagen:
 
@@ -153,15 +153,15 @@ Actúa como punto de enlace entre la Intranet Bogotá, la DMZ y la red troncal i
 - R2_ESP:
 Conecta la Intranet Madrid con la red troncal IPv4 y actúa como nodo terminal del túnel IPsec iniciado en R1_BOG. Este router también se encarga de aplicar ACLs similares para restringir o permitir el tráfico hacia los servicios de la DMZ, especialmente el acceso al servidor web por parte de usuarios internos y externos. Además, R2_ESP funciona como servidor DHCPv6 para los dispositivos de la Intranet Madrid, facilitando la asignación automática de direcciones IPv6 conforme a las VLANs configuradas. Su papel es clave para mantener la segmentación de red, garantizar la seguridad de la comunicación intercedes y facilitar el enrutamiento entre las distintas zonas de la empresa.
  
-### 3. Procedimiento y metodología: 
+## 3. Procedimiento y metodología: 
 
-#### 1. Diseño de red y topología
+### 1. Diseño de red y topología
 
 Se partió del análisis de requerimientos para una red empresarial distribuida entre dos sedes: Bogotá y Madrid. Se definieron zonas funcionales (Intranet, DMZ, Internet), segmentadas por VLANs y conectadas mediante una red troncal IPv4 con túneles GRE/IPsec para encapsular tráfico IPv6.
 
 Se eligió una topología jerárquica en estrella, con switches de acceso, distribución y multilayer, así como routers de borde que realizan funciones de enrutamiento, ACL y encapsulamiento.
 
-#### 2. Plan de direccionamiento, Subneteo y asignación por VLAN
+### 2. Plan de direccionamiento, Subneteo y asignación por VLAN
 
 #### 2.1 Direccionamiento IPv6
 
@@ -283,14 +283,14 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-##### Prefijos principales
+#### Prefijos principales
 
 - Intranet Bogotá: `2001:1200:FA13::/48`
 - DMZ (Servidores): `2001:1200:FC13:1::/64`
 
 ---
 
-##### Direccionamiento del Router (Router0)
+#### Direccionamiento del Router (Router0)
 
 | Interfaz         | VLAN / Zona        | Dirección IPv6                  | Descripción                    |
 |------------------|--------------------|----------------------------------|--------------------------------|
@@ -302,7 +302,7 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-##### Direccionamiento de Dispositivos Finales
+#### Direccionamiento de Dispositivos Finales
 
 | Dispositivo       | VLAN / Zona        | IPv6 esperado (`/64`)            | Método    | Observación                    |
 |-------------------|--------------------|----------------------------------|-----------|-------------------------------|
@@ -315,7 +315,7 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-##### Pools DHCPv6
+#### Pools DHCPv6
 
 | Pool              | Prefijo IPv6                | Asociado a        |
 |------------------|-----------------------------|-------------------|
@@ -325,7 +325,7 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-##### Notas
+#### Notas
 
 - Todas las interfaces del router tienen `ipv6 nd managed-config-flag` para activar DHCPv6 stateful.
 - DNS Server responde a `www.sagacrestudiantes.net` desde la DMZ.
@@ -333,7 +333,7 @@ Cada subred /30 incrementa de 4 en 4:
 - ACLs se aplican en subinterfaces de Router0 para filtrar acceso por VLAN y protocolo.
 
 
-##### Protocolos y Servicios Usados
+#### Protocolos y Servicios Usados
 
 | Categoría          | Protocolo / Servicio         | Uso específico |
 |--------------------|------------------------------|----------------|
@@ -348,14 +348,14 @@ Cada subred /30 incrementa de 4 en 4:
 
 ---
 
-#####  Pruebas de Funcionamiento
-##### 1. Asignación por DHCPv6
+####  Pruebas de Funcionamiento
+#### 1. Asignación por DHCPv6
 
 A continuación se visualizan las direcciones asignadas a todos los dispositivos:
 
 ![image](https://github.com/user-attachments/assets/c6698200-a7d5-489f-aa45-306e35327739)
 
-##### 2. Ping por VLAN
+#### 2. Ping por VLAN
 
 Desde el PC1:
 
@@ -365,11 +365,11 @@ Desde el PC2:
 
 ![image](https://github.com/user-attachments/assets/ff856b14-419b-4463-94e7-20ee48725643)
 
-##### 3. Resolución DNS
+#### 3. Resolución DNS
 
 ![image](https://github.com/user-attachments/assets/e09cc840-edf6-46b9-a6c7-60893092342c)
 
-##### 4. Pruebas HTTP y HTTPS por ACLs
+#### 4. Pruebas HTTP y HTTPS por ACLs
 
 Desde el PC1: 
 
@@ -380,7 +380,7 @@ Desde el PC2:
 
 ![image](https://github.com/user-attachments/assets/f89f7431-eb4c-400a-808b-6636b0a2f946)
 
-##### 5. Pruebas Vlans configuradas
+#### 5. Pruebas Vlans configuradas
 
 SW1_Intranet
 
@@ -395,14 +395,14 @@ SW3_Intranet
 
 ![image](https://github.com/user-attachments/assets/fbb779bc-22f5-4b7b-8ce8-6166555956e8)
 
-##### 6. Prueba Trunk
+#### 6. Prueba Trunk
 
 Sw1_Intranet
 
 ![image](https://github.com/user-attachments/assets/b2c6b2ac-84cb-4375-b4c3-eff729e89d4d)
 
 
-#### 4. Configuración Intranet MAD
+### 4. Configuración Intranet MAD
 ### Dirección y Segmentación de Red
 
 Para cumplir con los requerimientos del proyecto, se utilizó direccionamiento **IPv6** bajo el prefijo `2001:1200:FB23::/48`, el cual fue segmentado en subredes `/64`, una por cada **VLAN** de la Intranet Madrid (MAD). Esta segmentación permite separar el tráfico de cada grupo de usuarios, mejorar la organización y facilitar la aplicación de políticas de red como las **ACL**. Cada VLAN cuenta con una **puerta de enlace** definida, que corresponde a la IP configurada en el router en cada subinterfaz.
@@ -542,7 +542,7 @@ ping 2001:1200:FC13:1::3  # Web
 #### 3. Prueba WebService http y https 
 ![image](https://github.com/user-attachments/assets/fe8f9e58-59d9-4a9e-aa38-2058306ca920)
 
-#### 6. Configuración Internet
+### 6. Configuración Internet
 
 ### Configuración de Enlaces IPv4 y Túnel GRE sobre IPv6
 
@@ -707,7 +707,7 @@ Pings:
 
 #### 7. Tracker App
 
-### 4. Resultados y Análisis 
+## 4. Resultados y Análisis 
 #### ¿Cuántas subredes se necesitan?
 Se necesitan al menos **10 subredes**, distribuidas entre Intranet Bogotá, DMZ y la Intranet Madrid. Cada VLAN tiene su propia subred /64, además de una para la DMZ y una de trunking en Madrid.
 
@@ -742,12 +742,12 @@ Flujo de datos y comunicación
 El flujo bidireccional de datos
 Flujo bidireccional de mensajes SNMP
 
-### 5. Retos Presentados 
+## 5. Retos Presentados 
 
 Durante la configuración del servicio DHCPv6 en el router, se detectó que los dispositivos de varias VLAN no estaban recibiendo direcciones IPv6 automáticamente. Aunque las subinterfaces del router estaban correctamente configuradas con ipv6 nd managed-config-flag y se hacía referencia a pools específicos, el problema radicaba en que los pools DHCPv6 para algunas VLAN (como DHCPV6-POOL-10 y DHCPV6-POOL-30) no se habían creado aún.
 
 Al definir correctamente estos pools mediante el comando ipv6 dhcp pool y asociarlos a su prefijo IPv6 correspondiente, así como al servidor DNS y dominio, los dispositivos comenzaron a recibir sus configuraciones por DHCPv6 Stateful sin inconvenientes. Esto evidenció que el error no estaba en las interfaces o los flags, sino en la falta de existencia de los pools referenciados en la configuración de las subinterfaces.
 
-### 6. Concluciones
+## 6. Concluciones
 
-### 7. Referencias
+## 7. Referencias
