@@ -941,9 +941,39 @@ Flujo de datos y comunicación
 ![image](https://github.com/user-attachments/assets/11c9435d-46e9-4fe7-a0b5-dce3102ab078)
 ![image](https://github.com/user-attachments/assets/6e6f7e34-97eb-454c-afcb-cee6d078c5cc)
 
-
-
 Flujo bidireccional de mensajes SNMP
+
+Configuración de SNMP
+
+Se habilitó **SNMPv2c** en los routers y switches de ambas intranets con las siguientes comunidades:
+
+- `REDESRO`: Permisos de solo lectura.
+- `REDESRW`: Permisos de lectura y escritura.
+
+configuración aplicada en cada equipo
+
+```bash
+snmp-server community REDESRO RO
+snmp-server community REDESRW RW
+```
+Control de acceso con ACL
+
+Para restringir el uso de SNMP a usuarios autorizados, se creó y aplicó una ACL que bloquea todo tráfico UDP en el puerto 161 proveniente de VLANs no internas (por ejemplo, la VLAN 20 de invitados).
+
+Definición de la ACL
+
+```bash
+ipv6 access-list BLOCK_SNMP
+ deny udp any any eq 161
+ permit ipv6 any any
+```
+
+Aplicación de la ACL en interfaces de acceso
+
+```bash
+interface FastEthernet0/x
+ ipv6 traffic-filter BLOCK_SNMP in
+`
 
 ## 5. Retos Presentados 
 
