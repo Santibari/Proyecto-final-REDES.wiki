@@ -740,7 +740,11 @@ Flujo de datos y comunicación
 El flujo bidireccional de datos
 Flujo bidireccional de mensajes SNMP
 
-### 5. Restos Presentados 
+### 5. Retos Presentados 
+
+Durante la configuración del servicio DHCPv6 en el router, se detectó que los dispositivos de varias VLAN no estaban recibiendo direcciones IPv6 automáticamente. Aunque las subinterfaces del router estaban correctamente configuradas con ipv6 nd managed-config-flag y se hacía referencia a pools específicos, el problema radicaba en que los pools DHCPv6 para algunas VLAN (como DHCPV6-POOL-10 y DHCPV6-POOL-30) no se habían creado aún.
+
+Al definir correctamente estos pools mediante el comando ipv6 dhcp pool y asociarlos a su prefijo IPv6 correspondiente, así como al servidor DNS y dominio, los dispositivos comenzaron a recibir sus configuraciones por DHCPv6 Stateful sin inconvenientes. Esto evidenció que el error no estaba en las interfaces o los flags, sino en la falta de existencia de los pools referenciados en la configuración de las subinterfaces.
 
 ### 6. Concluciones
 
