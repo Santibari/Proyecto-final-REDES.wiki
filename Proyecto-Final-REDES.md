@@ -606,7 +606,7 @@ Para lograr lo anterior, se emplean múltiples tecnologías y protocolos de enru
 ### Configuración del Túnel GRE
 
 ### En ISP_BOG:
-```bash
+
 interface Tunnel0
  description TUNEL_IPv6_ISP_BOG_TO_ISP_ESP
  ipv6 address 3000::1/112
