@@ -4,7 +4,9 @@
 
 ## 1. introducción he objetivos:
 
-En el contexto actual de transformación digital, las redes de comunicación se han convertido en un pilar fundamental para el funcionamiento eficiente, seguro y escalable de las organizaciones. Este proyecto final tuvo como propósito aplicar de manera integrada los conocimientos adquiridos a lo largo del curso, mediante el diseño, configuración y simulación de una red corporativa moderna utilizando Cisco Packet Tracer. La solución propuesta contempla aspectos clave como el direccionamiento dual IPv4/IPv6, la implementación de servicios esenciales como HTTPs, DNS, VPN IPsec, y la integración de aplicaciones para el seguimiento remoto de empleados utilizando sockets TCP y tecnologías como Bluetooth. Además, se evaluó la interoperabilidad y seguridad de la red mediante filtros ACL, protocolos de enrutamiento, y gestión con SNMP, lo que permitió construir una infraestructura de red sólida y alineada con escenarios empresariales reales.
+Este proyecto final de la asignatura Redes y Comunicación de Datos tiene como objetivo el diseño, configuración y simulación de una red empresarial utilizando Cisco Packet Tracer. La topología planteada integra tecnologías LAN y WAN, e involucra el direccionamiento dual IPv4 e IPv6, el uso de switches multicapa, la implementación de VLANs, enlaces troncales y protocolos de enrutamiento como OSPFv2 y EIGRPv6. Además, se incorporan servicios esenciales como DHCP, DNS, HTTPs, VPN IPsec y SNMP, con un enfoque en la segmentación, seguridad y administración eficiente del tráfico.
+
+El proyecto también incluye la creación de una solución de rastreo de empleados basada en comunicaciones TCP y tecnologías Bluetooth simuladas, donde los datos generados por sensores se transmiten en tiempo real a través de diferentes segmentos de red. La red debe asegurar conectividad, interoperabilidad, filtrado por ACLs y control de acceso a servicios web según el tipo de usuario. Todo el proceso debe ser documentado técnica y estructuralmente, validando cada parte mediante pruebas funcionales dentro del simulador.
 
 Objetivos:
 
@@ -21,6 +23,12 @@ Objetivos:
 6. Gestionar la red mediante SNMP, restringiendo el acceso a las VLAN autorizadas y validando la funcionalidad mediante simulaciones.
 
 ## Topología De La RED
+
+![Captura de pantalla 2025-05-13 214145](https://github.com/user-attachments/assets/3f23f451-83ac-485c-85de-a01b14152805)
+![Captura de pantalla 2025-05-13 214157](https://github.com/user-attachments/assets/f69c7c66-c339-4b6e-8733-5a7afc0bf397)
+![Captura de pantalla 2025-05-13 214211](https://github.com/user-attachments/assets/1889b9d9-a463-484f-816e-c7acab228b95)
+
+
 
 ### Routers De la red
 - IP ddress Space Internet 86.106.80.0/24
