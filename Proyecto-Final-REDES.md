@@ -954,3 +954,9 @@ Al definir correctamente estos pools mediante el comando ipv6 dhcp pool y asocia
 ## 6. Concluciones
 
 ## 7. Referencias
+
+[1] “▷ CCNA desde Cero » Aprende Redes Cisco CCNA 200-301”. CCNA desde Cero. Accedido el 14 de mayo de 2025. [En línea]. Disponible: https://ccnadesdecero.es/
+
+[2] Jean De La Cruz. Como hacer un Diseño Físico de un cableado estructurado de Red en Packet Tracer. (18 de septiembre de 2023). Accedido el 14 de mayo de 2025. [Video en línea]. Disponible: https://www.youtube.com/watch?v=2E57EgdAGDs
+
+[3] I. Administrator. “CCNA 2 v7.0 Curriculum: Module 4 - Inter-VLAN Routing”. ITExamAnswers.net. Accedido el 14 de mayo de 2025. [En línea]. Disponible: https://itexamanswers.net/ccna-2-v7-0-curriculum-module-4-inter-vlan-routing.html#google_vignette
