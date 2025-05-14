@@ -153,3 +153,4 @@ Estos routers se ubican fuera de las zonas locales y gestionan la conexión entr
 - R2_ESP:
   - Conecta la Intranet Madrid con la red troncal IPv4 y actúa como nodo terminal del túnel IPsec iniciado en R1_BOG. Este router también se encarga de aplicar ACLs similares para restringir o permitir el tráfico hacia los servicios de la DMZ, especialmente el acceso al servidor web por parte de usuarios internos y externos. Además, R2_ESP funciona como servidor DHCPv6 para los dispositivos de la Intranet Madrid, facilitando la asignación automática de direcciones IPv6 conforme a las VLANs configuradas. Su papel es clave para mantener la segmentación de red, garantizar la seguridad de la comunicación intercedes y facilitar el enrutamiento entre las distintas zonas de la empresa.
  
+### 3. Procedimiento y metodología: 
